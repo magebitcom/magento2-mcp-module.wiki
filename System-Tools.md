@@ -1,5 +1,3 @@
-# System Tools
-
 The base `Magebit_Mcp` module ships **13 system tools** that let an MCP-connected AI agent inspect and operate the Magento store itself — stores and websites, system configuration values, cache types, indexers, and the admin notification inbox. They are available the moment the module is installed; no extra sub-module required.
 
 All system tools are namespaced `system.*` and follow the same conventions:
