@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="Sample MCP session: an operator asks for the current indexer status; the AI calls system.index.list and reports all 14 indexers as valid and running in scheduled mode.">
+  <title>Sample MCP session — indexer status</title>
+
+  <!-- Background -->
+  <rect width="1200" height="540" fill="#001941"/>
+
+  <!-- Left accent stripe -->
+  <rect x="0" y="0" width="6" height="540" fill="#006fee"/>
+
+  <!-- Terminal-window dots -->
+  <rect x="60" y="48" width="10" height="10" fill="#f03c00"/>
+  <rect x="82" y="48" width="10" height="10" fill="#fa9600"/>
+  <rect x="104" y="48" width="10" height="10" fill="#00c864"/>
+
+  <!-- Body -->
+  <g font-family="ui-monospace, 'SF Mono', 'Menlo', 'Consolas', 'Liberation Mono', monospace" font-size="18">
+
+    <!-- User prompt -->
+    <text x="60" y="110">
+      <tspan fill="#78e1ff" font-weight="500">&gt;</tspan>
+      <tspan fill="#FFFFFF" dx="14">What's the current indexer status?</tspan>
+    </text>
+
+    <!-- Tool call -->
+    <text x="60" y="170">
+      <tspan fill="#aaaaff">→ system.index.list</tspan>
+      <tspan fill="#cccccc" dx="20">{ }</tspan>
+      <tspan fill="#00c864" dx="20">✓ 14 indexers · all valid</tspan>
+    </text>
+
+    <!-- Summary headline -->
+    <text x="60" y="220">
+      <tspan fill="#FFFFFF">Everything's green — all 14 indexers are</tspan>
+      <tspan fill="#78e1ff" dx="6">valid</tspan>
+      <tspan fill="#FFFFFF" dx="6">and running in</tspan>
+      <tspan fill="#78e1ff" dx="6">scheduled</tspan>
+      <tspan fill="#FFFFFF" dx="6">mode</tspan>
+    </text>
+    <text x="60" y="248" fill="#cccccc">Last updated yesterday around 17:28 (May 11)</text>
+
+    <!-- Indexer list -->
+    <text x="60"  y="298" fill="#aaaaff">Indexers (14):</text>
+    <text x="225" y="298" fill="#FFFFFF">Design Config Grid · Customer Grid · Category Products ·</text>
+    <text x="225" y="326" fill="#FFFFFF">Product Categories · Catalog Rule Product · Product EAV · Inventory ·</text>
+    <text x="225" y="354" fill="#FFFFFF">Catalog Product Rule · Stock · Product Price · Catalog Search ·</text>
+    <text x="225" y="382" fill="#FFFFFF">Sales Order Feed · Sales Order Statuses Feed · Stores Feed</text>
+
+    <!-- Note -->
+    <text x="60" y="432" fill="#FFFFFF">
+      <tspan>Nothing needs reindexing — changes flow through cron in</tspan>
+      <tspan fill="#78e1ff" dx="6">scheduled</tspan>
+      <tspan dx="6">mode,</tspan>
+    </text>
+    <text x="60" y="460" fill="#cccccc">recommended for production.</text>
+
+    <!-- CTA -->
+    <text x="60" y="510" fill="#00c864" font-weight="500">Want me to dig into anything specific?</text>
+  </g>
+</svg>

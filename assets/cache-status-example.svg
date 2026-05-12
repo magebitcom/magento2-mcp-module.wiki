@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-label="Sample MCP session: an operator asks for the current cache status; the AI calls two MCP tools and reports 14 enabled cache types, one disabled (graphql_query_resolver_result), and offers to turn it on.">
+  <title>Sample MCP session — cache status</title>
+
+  <!-- Background -->
+  <rect width="1200" height="580" fill="#001941"/>
+
+  <!-- Left accent stripe -->
+  <rect x="0" y="0" width="6" height="580" fill="#006fee"/>
+
+  <!-- Terminal-window dots -->
+  <rect x="60" y="48" width="10" height="10" fill="#f03c00"/>
+  <rect x="82" y="48" width="10" height="10" fill="#fa9600"/>
+  <rect x="104" y="48" width="10" height="10" fill="#00c864"/>
+
+  <!-- Body -->
+  <g font-family="ui-monospace, 'SF Mono', 'Menlo', 'Consolas', 'Liberation Mono', monospace" font-size="18">
+
+    <!-- User prompt -->
+    <text x="60" y="110">
+      <tspan fill="#78e1ff" font-weight="500">&gt;</tspan>
+      <tspan fill="#FFFFFF" dx="14">What's the current cache status?</tspan>
+    </text>
+
+    <!-- Tool calls -->
+    <text x="60" y="170">
+      <tspan fill="#aaaaff">→ system.cache.list</tspan>
+      <tspan fill="#cccccc" dx="20">{ include_status: true }</tspan>
+      <tspan fill="#00c864" dx="20">✓ 15 types</tspan>
+    </text>
+
+    <text x="60" y="200">
+      <tspan fill="#aaaaff">→ system.cache.invalidate.list</tspan>
+      <tspan fill="#cccccc" dx="20">{ }</tspan>
+      <tspan fill="#00c864" dx="20">✓ 0 invalidations</tspan>
+    </text>
+
+    <!-- Headline -->
+    <text x="60" y="250" fill="#FFFFFF">All cache types are healthy — none are invalidated</text>
+
+    <!-- Enabled list -->
+    <text x="60"  y="300" fill="#00c864">Enabled (14):</text>
+    <text x="215" y="300" fill="#FFFFFF">Configuration · Layouts · Blocks HTML · Collections Data ·</text>
+    <text x="215" y="328" fill="#FFFFFF">Reflection Data · Database DDL · Compiled Config · EAV ·</text>
+    <text x="215" y="356" fill="#FFFFFF">Customer Notification · Integrations · Integrations API ·</text>
+    <text x="215" y="384" fill="#FFFFFF">Page Cache · Web Services · Translations</text>
+
+    <!-- Disabled -->
+    <text x="60"  y="424" fill="#fa9600">Disabled (1):</text>
+    <text x="215" y="424" fill="#78e1ff">graphql_query_resolver_result</text>
+
+    <!-- Note -->
+    <text x="60" y="474" fill="#FFFFFF">Storefront on GraphQL (PWA, headless, Hyvä Checkout)? Turning this on</text>
+    <text x="60" y="502" fill="#FFFFFF">gives a noticeable performance boost.</text>
+
+    <!-- CTA -->
+    <text x="60" y="552" fill="#00c864" font-weight="500">Want me to turn it on?</text>
+  </g>
+</svg>

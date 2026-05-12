@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Sample MCP session: an operator asks to list all stores and websites; the AI calls system.store.list and reports a single-website setup with one base website, one main store group, and one default store view.">
+  <title>Sample MCP session — stores and websites</title>
+
+  <!-- Background -->
+  <rect width="1200" height="600" fill="#001941"/>
+
+  <!-- Left accent stripe -->
+  <rect x="0" y="0" width="6" height="600" fill="#006fee"/>
+
+  <!-- Terminal-window dots -->
+  <rect x="60" y="48" width="10" height="10" fill="#f03c00"/>
+  <rect x="82" y="48" width="10" height="10" fill="#fa9600"/>
+  <rect x="104" y="48" width="10" height="10" fill="#00c864"/>
+
+  <!-- Body -->
+  <g font-family="ui-monospace, 'SF Mono', 'Menlo', 'Consolas', 'Liberation Mono', monospace" font-size="18">
+
+    <!-- User prompt -->
+    <text x="60" y="110">
+      <tspan fill="#78e1ff" font-weight="500">&gt;</tspan>
+      <tspan fill="#FFFFFF" dx="14">List all stores and websites</tspan>
+    </text>
+
+    <!-- Tool call -->
+    <text x="60" y="170">
+      <tspan fill="#aaaaff">→ system.store.list</tspan>
+      <tspan fill="#cccccc" dx="20">{ }</tspan>
+      <tspan fill="#00c864" dx="20">✓ 1 website · 1 group · 1 store view</tspan>
+    </text>
+
+    <!-- Headline -->
+    <text x="60" y="220" fill="#FFFFFF" font-weight="600">Stores and Websites</text>
+    <text x="60" y="248" fill="#cccccc">Single-website setup, nothing fancy.</text>
+
+    <!-- Website row -->
+    <text x="60" y="298" fill="#aaaaff" font-weight="500">Website</text>
+    <text x="60" y="326">
+      <tspan fill="#78e1ff">base</tspan>
+      <tspan fill="#FFFFFF" dx="10">— Main Website (id: 1)</tspan>
+    </text>
+
+    <!-- Store Group row -->
+    <text x="60" y="370" fill="#aaaaff" font-weight="500">Store Group</text>
+    <text x="60" y="398">
+      <tspan fill="#78e1ff">main_website_store</tspan>
+      <tspan fill="#FFFFFF" dx="10">— Main Website Store (id: 1, root category: 2)</tspan>
+    </text>
+
+    <!-- Store View row -->
+    <text x="60" y="442" fill="#aaaaff" font-weight="500">Store View</text>
+    <text x="60" y="470">
+      <tspan fill="#78e1ff">default</tspan>
+      <tspan fill="#FFFFFF" dx="10">— Default Store View (id: 1,</tspan>
+      <tspan fill="#00c864" dx="6">active</tspan>
+      <tspan fill="#FFFFFF">)</tspan>
+    </text>
+
+    <!-- Note -->
+    <text x="60" y="520" fill="#FFFFFF">One website, one group, one store view. If you ever need to filter other tools by</text>
+    <text x="60" y="548" fill="#FFFFFF">
+      <tspan>scope, the relevant ids are</tspan>
+      <tspan fill="#78e1ff" dx="6">website_id: 1</tspan>
+      <tspan dx="6">and</tspan>
+      <tspan fill="#78e1ff" dx="6">store_id: 1</tspan>
+      <tspan>.</tspan>
+    </text>
+
+    <!-- CTA -->
+    <text x="60" y="588" fill="#00c864" font-weight="500">Want me to dig into anything specific?</text>
+  </g>
+</svg>

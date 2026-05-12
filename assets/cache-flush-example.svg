@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-label="Sample MCP session: an operator asks to flush full page cache; the AI calls system.cache.flush and confirms the full_page cache has been flushed, warning that the next page requests will be slightly slower until the cache warms back up.">
+  <title>Sample MCP session — flush full page cache</title>
+
+  <!-- Background -->
+  <rect width="1200" height="440" fill="#001941"/>
+
+  <!-- Left accent stripe -->
+  <rect x="0" y="0" width="6" height="440" fill="#006fee"/>
+
+  <!-- Terminal-window dots -->
+  <rect x="60" y="48" width="10" height="10" fill="#f03c00"/>
+  <rect x="82" y="48" width="10" height="10" fill="#fa9600"/>
+  <rect x="104" y="48" width="10" height="10" fill="#00c864"/>
+
+  <!-- Body -->
+  <g font-family="ui-monospace, 'SF Mono', 'Menlo', 'Consolas', 'Liberation Mono', monospace" font-size="18">
+
+    <!-- User prompt -->
+    <text x="60" y="110">
+      <tspan fill="#78e1ff" font-weight="500">&gt;</tspan>
+      <tspan fill="#FFFFFF" dx="14">Please flush full page cache</tspan>
+    </text>
+
+    <!-- Tool call -->
+    <text x="60" y="170">
+      <tspan fill="#aaaaff">→ system.cache.flush</tspan>
+      <tspan fill="#cccccc" dx="20">{ cache_type: [</tspan>
+      <tspan fill="#78e1ff">"full_page"</tspan>
+      <tspan fill="#cccccc">] }</tspan>
+      <tspan fill="#00c864" dx="20">✓ flushed</tspan>
+    </text>
+
+    <!-- Headline -->
+    <text x="60" y="220" fill="#FFFFFF" font-weight="600">Flush Cache Storage</text>
+
+    <!-- Body copy -->
+    <text x="60" y="270">
+      <tspan fill="#00c864" font-weight="500">Done</tspan>
+      <tspan fill="#FFFFFF" dx="6">—</tspan>
+      <tspan fill="#78e1ff" dx="6">full_page</tspan>
+      <tspan fill="#FFFFFF" dx="6">cache has been flushed.</tspan>
+    </text>
+    <text x="60" y="310" fill="#FFFFFF">The next page requests will rebuild the cache from scratch, so expect slightly</text>
+    <text x="60" y="338" fill="#FFFFFF">slower response times on the first hits until it warms back up.</text>
+
+    <!-- Tip -->
+    <text x="60" y="396">
+      <tspan fill="#fa9600" font-weight="500">Heads-up:</tspan>
+      <tspan fill="#cccccc" dx="6">flush wipes the underlying Redis / file storage — heavier than</tspan>
+      <tspan fill="#78e1ff" dx="6">cache.clean</tspan>
+      <tspan fill="#cccccc">.</tspan>
+    </text>
+  </g>
+</svg>
