@@ -11,3 +11,4 @@ For protocol-level detail and installation snippets, see the [project README](ht
 ## Tool catalogs
 
 - [[System Tools|System-Tools]] — the 13 `system.*` tools shipped by the base module (stores, configuration, cache, indexer, notifications).
+- [[CMS Tools|CMS-Tools]] — the 10 `cms.*` tools shipped by the `magento2-mcp-cms-tools` sub-module (CMS pages and blocks — read, search, create, update, delete).

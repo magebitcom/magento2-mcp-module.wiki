@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="Sample MCP session: an operator asks the AI to create a promotional CMS block for a bag sale and add it to the homepage; the AI inspects the home page, drafts a new block identified bag_sale_promo, then creates the block and updates the homepage to embed it as a CMS Static Block widget.">
+  <title>Sample MCP session — create a promotional CMS block and embed it on the homepage</title>
+
+  <!-- Background -->
+  <rect width="1200" height="720" fill="#001941"/>
+
+  <!-- Left accent stripe -->
+  <rect x="0" y="0" width="6" height="720" fill="#006fee"/>
+
+  <!-- Terminal-window dots -->
+  <rect x="60" y="48" width="10" height="10" fill="#f03c00"/>
+  <rect x="82" y="48" width="10" height="10" fill="#fa9600"/>
+  <rect x="104" y="48" width="10" height="10" fill="#00c864"/>
+
+  <!-- Body -->
+  <g font-family="ui-monospace, 'SF Mono', 'Menlo', 'Consolas', 'Liberation Mono', monospace" font-size="18">
+
+    <!-- User prompt -->
+    <text x="60" y="110">
+      <tspan fill="#78e1ff" font-weight="500">&gt;</tspan>
+      <tspan fill="#FFFFFF" dx="14">We're running a bag sale — create a promotional CMS block and embed it on the homepage</tspan>
+    </text>
+
+    <!-- Tool call 1 -->
+    <text x="60" y="170">
+      <tspan fill="#aaaaff">→ cms.page.get</tspan>
+      <tspan fill="#cccccc" dx="20">{ identifier: </tspan>
+      <tspan fill="#78e1ff">"home"</tspan>
+      <tspan fill="#cccccc"> }</tspan>
+      <tspan fill="#00c864" dx="20">✓ found (id 2)</tspan>
+    </text>
+
+    <!-- Tool call 2 -->
+    <text x="60" y="210">
+      <tspan fill="#aaaaff">→ cms.block.create</tspan>
+      <tspan fill="#cccccc" dx="20">{ identifier: </tspan>
+      <tspan fill="#78e1ff">"bag_sale_promo"</tspan>
+      <tspan fill="#cccccc">, title: </tspan>
+      <tspan fill="#78e1ff">"Bag Sale Banner"</tspan>
+      <tspan fill="#cccccc">, … }</tspan>
+    </text>
+    <text x="60" y="238">
+      <tspan fill="#00c864" dx="20">  ✓ created (id 19, all store views)</tspan>
+    </text>
+
+    <!-- Tool call 3 -->
+    <text x="60" y="280">
+      <tspan fill="#aaaaff">→ cms.page.update</tspan>
+      <tspan fill="#cccccc" dx="20">{ id: </tspan>
+      <tspan fill="#78e1ff">2</tspan>
+      <tspan fill="#cccccc">, content: </tspan>
+      <tspan fill="#78e1ff">"{{widget … block_id=\"bag_sale_promo\"}}"</tspan>
+      <tspan fill="#cccccc"> }</tspan>
+    </text>
+    <text x="60" y="308">
+      <tspan fill="#00c864" dx="20">  ✓ updated</tspan>
+    </text>
+
+    <!-- Headline -->
+    <text x="60" y="376" fill="#FFFFFF" font-weight="600">Bag Sale Banner — live</text>
+
+    <!-- Body copy -->
+    <text x="60" y="424">
+      <tspan fill="#00c864" font-weight="500">Block created</tspan>
+      <tspan fill="#FFFFFF" dx="6">— id</tspan>
+      <tspan fill="#78e1ff" dx="6">19</tspan>
+      <tspan fill="#FFFFFF" dx="6">, identifier</tspan>
+      <tspan fill="#78e1ff" dx="6">bag_sale_promo</tspan>
+      <tspan fill="#FFFFFF" dx="6">, active, assigned to All Store Views.</tspan>
+    </text>
+
+    <text x="60" y="462">
+      <tspan fill="#00c864" font-weight="500">Homepage updated</tspan>
+      <tspan fill="#FFFFFF" dx="6">— now embeds the block via a CMS Static Block widget directive.</tspan>
+    </text>
+
+    <text x="60" y="510" fill="#FFFFFF">The widget references the block by id, so renaming the identifier won't break the embed.</text>
+    <text x="60" y="538" fill="#FFFFFF">The block body uses a Category Link widget pointing to category id 4 (Bags) — if the</text>
+    <text x="60" y="566" fill="#FFFFFF">Bags URL key changes later, the CTA still resolves.</text>
+
+    <!-- Tip -->
+    <text x="60" y="636">
+      <tspan fill="#fa9600" font-weight="500">Heads-up:</tspan>
+      <tspan fill="#cccccc" dx="6">the</tspan>
+      <tspan fill="#78e1ff" dx="6">block_html</tspan>
+      <tspan fill="#cccccc" dx="6">and</tspan>
+      <tspan fill="#78e1ff" dx="6">full_page</tspan>
+      <tspan fill="#cccccc" dx="6">caches will hold the old homepage until they're invalidated.</tspan>
+    </text>
+    <text x="60" y="676">
+      <tspan fill="#cccccc">Pair this with</tspan>
+      <tspan fill="#78e1ff" dx="6">system.cache.flush</tspan>
+      <tspan fill="#cccccc" dx="6">to push the new banner live immediately.</tspan>
+    </text>
+  </g>
+</svg>
