@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" role="img" aria-label="Magento admin — Stores → Configuration → Magebit → MCP Server, Security section. Allowed Origins textarea defaults to a list including localhost variants and the major AI chat surfaces (Claude, ChatGPT, Gemini, Copilot, Grok, Perplexity).">
+  <title>Admin config — Security</title>
+  <style>
+    .bg { fill: #ffffff; }
+    .sep { stroke: #e3e3e3; stroke-width: 1; }
+    .section { font: 600 22px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #303030; }
+    .label { font: 600 14px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #303030; }
+    .scope { font: 12px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #9c9c9c; }
+    .value { font: 14px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #303030; }
+    .help { font: 13px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #666; }
+    .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+    .input { fill: #ffffff; stroke: #adadad; stroke-width: 1; }
+    .chev { fill: none; stroke: #777; stroke-width: 2; }
+    .ring { fill: none; stroke: #adadad; stroke-width: 1; }
+    .scroll { fill: #cfcfcf; }
+  </style>
+  <rect class="bg" width="1600" height="420"/>
+  <line class="sep" x1="0" y1="1" x2="1600" y2="1"/>
+
+  <text class="section" x="60" y="56">Security</text>
+  <circle class="ring" cx="1540" cy="50" r="13"/>
+  <polyline class="chev" points="1532,53 1540,45 1548,53"/>
+
+  <text class="label" x="600" y="130" text-anchor="end">Allowed Origins</text>
+  <text class="scope" x="600" y="150" text-anchor="end">[global]</text>
+
+  <rect class="input" x="620" y="110" width="900" height="120" rx="2"/>
+  <text class="value mono" x="638" y="132"># Local development — MCP Inspector, Claude Desktop, Claude Code, ChatGPT Desktop</text>
+  <text class="value mono" x="638" y="152">http://localhost*</text>
+  <text class="value mono" x="638" y="172">https://localhost*</text>
+  <text class="value mono" x="638" y="192">http://127.0.0.1*</text>
+  <text class="value mono" x="638" y="212">https://127.0.0.1*</text>
+  <text class="value mono" x="638" y="232" fill="#999"># Claude (Anthropic) — web + remote MCP connectors</text>
+  <rect class="scroll" x="1510" y="116" width="6" height="40" rx="3"/>
+
+  <text class="help" x="620" y="262">DNS-rebinding defense. One origin per line. Supports exact match or a trailing <tspan class="mono" font-weight="700">*</tspan> wildcard anchored to a host-component boundary, so</text>
+  <text class="help" x="620" y="280"><tspan class="mono">http://localhost*</tspan> matches <tspan class="mono">http://localhost:3000</tspan> and <tspan class="mono">http://localhost/mcp</tspan> but <tspan font-weight="700">not</tspan> <tspan class="mono">http://localhost.attacker.com</tspan>.</text>
+
+  <text class="help" x="620" y="318">Blank lines and <tspan class="mono">#</tspan> comments are ignored. Requests without an <tspan class="mono">Origin</tspan> header (curl, Claude Desktop, ChatGPT Desktop) always pass this check —</text>
+  <text class="help" x="620" y="336">bearer auth is still required. The literal <tspan class="mono">Origin: null</tspan> is always rejected.</text>
+
+  <text class="help" x="620" y="374">Defaults cover loopback plus the major AI chat surfaces (Claude, ChatGPT, Gemini, Copilot, Grok, Perplexity). Remove any your operators</text>
+  <text class="help" x="620" y="392">don't use, or narrow by port once a specific inspector/host is chosen.</text>
+</svg>

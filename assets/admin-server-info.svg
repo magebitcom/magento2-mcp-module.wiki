@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820" role="img" aria-label="Magento admin — Stores → Configuration → Magebit → MCP Server, Server Info section. Five optional fields advertised to MCP clients: Display Title, Description, Website URL, Icon URL, AI Usage Instructions. All marked [global] scope.">
+  <title>Admin config — Server Info</title>
+  <style>
+    .bg { fill: #ffffff; }
+    .sep { stroke: #e3e3e3; stroke-width: 1; }
+    .section { font: 600 22px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #303030; }
+    .lead { font: 14px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #303030; }
+    .label { font: 600 14px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #303030; }
+    .scope { font: 12px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #9c9c9c; }
+    .value { font: 14px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #303030; }
+    .help { font: 13px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #666; }
+    .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+    .input { fill: #ffffff; stroke: #adadad; stroke-width: 1; }
+    .chev { fill: none; stroke: #777; stroke-width: 2; }
+    .ring { fill: none; stroke: #adadad; stroke-width: 1; }
+  </style>
+  <rect class="bg" width="1600" height="820"/>
+  <line class="sep" x1="0" y1="1" x2="1600" y2="1"/>
+
+  <text class="section" x="60" y="56">Server Info</text>
+  <circle class="ring" cx="1540" cy="50" r="13"/>
+  <polyline class="chev" points="1532,53 1540,45 1548,53"/>
+
+  <text class="lead" x="60" y="100">Optional fields advertised to MCP clients via <tspan class="mono">initialize.serverInfo</tspan> (and <tspan class="mono">initialize.instructions</tspan>). Lets clients like Claude Desktop, MCP Inspector, or ChatGPT show a richer, more recognizable identity for this store. All fields are optional.</text>
+
+  <!-- Display Title -->
+  <text class="label" x="600" y="170" text-anchor="end">Display Title</text>
+  <text class="scope" x="600" y="190" text-anchor="end">[global]</text>
+  <rect class="input" x="620" y="152" width="900" height="36" rx="2"/>
+  <text class="help" x="620" y="216">Human-friendly display name shown in MCP clients (<tspan class="mono">serverInfo.title</tspan>). Use this for a marketing-friendly name — e.g. <tspan font-style="italic">Acme Storefront</tspan> — while keeping</text>
+  <text class="help" x="620" y="234"><tspan font-weight="700">Server Name</tspan> short and machine-friendly. Leave blank to fall back to the storefront's <tspan font-style="italic">Store Information → Store Name</tspan>.</text>
+
+  <!-- Description -->
+  <text class="label" x="600" y="296" text-anchor="end">Description</text>
+  <text class="scope" x="600" y="316" text-anchor="end">[global]</text>
+  <rect class="input" x="620" y="278" width="900" height="36" rx="2"/>
+  <text class="value" x="638" y="302">MCP Server for this Magento store. Exposes catalog, sales, customer, CMS, marketing, and reporting operations as</text>
+  <text class="help" x="620" y="342">Short one-line description of what this server is (<tspan class="mono">serverInfo.description</tspan>) — e.g. <tspan font-style="italic">Magento store for Acme Inc.</tspan>. For "how the AI should</text>
+  <text class="help" x="620" y="360">use this server" guidance, use <tspan font-weight="700">AI Usage Instructions</tspan> below instead.</text>
+
+  <!-- Website URL -->
+  <text class="label" x="600" y="422" text-anchor="end">Website URL</text>
+  <text class="scope" x="600" y="442" text-anchor="end">[global]</text>
+  <rect class="input" x="620" y="404" width="900" height="36" rx="2"/>
+  <text class="help" x="620" y="468">Optional homepage or info page URL (<tspan class="mono">serverInfo.websiteUrl</tspan>). Some MCP clients render this as a link in their server-picker UI.</text>
+  <text class="help" x="620" y="486">Leave blank to fall back to the storefront's base URL.</text>
+
+  <!-- Icon URL -->
+  <text class="label" x="600" y="548" text-anchor="end">Icon URL</text>
+  <text class="scope" x="600" y="568" text-anchor="end">[global]</text>
+  <rect class="input" x="620" y="530" width="900" height="36" rx="2"/>
+  <text class="help" x="620" y="594">Public URL of an icon shown by MCP clients in their server picker (<tspan class="mono">serverInfo.icons[].src</tspan>). Must be reachable from the MCP client.</text>
+  <text class="help" x="620" y="612">Leave blank to omit the icon entirely.</text>
+
+  <!-- AI Usage Instructions (textarea) -->
+  <text class="label" x="600" y="678" text-anchor="end">AI Usage Instructions</text>
+  <text class="scope" x="600" y="698" text-anchor="end">[global]</text>
+  <rect class="input" x="620" y="656" width="900" height="92" rx="2"/>
+  <text class="value" x="638" y="680">You are connected to a Magento 2 commerce backend via MCP. Prefer the most specific tool for each task —</text>
+  <text class="value" x="638" y="700">for example, fetch a single product by SKU rather than searching when you already know the SKU. Some tools</text>
+  <text class="value" x="638" y="720">perform writes; use those only when the user has explicitly asked to change store data.</text>
+  <text class="help" x="620" y="776">Free-text guidance for the LLM about how to use this server (<tspan class="mono">initialize.instructions</tspan>). Describe what this store sells, its</text>
+  <text class="help" x="620" y="794">currency/locale, or any operator-specific tips the AI should keep in mind when selecting tools. Distinct from <tspan font-weight="700">Description</tspan>, which describes what the server <tspan font-style="italic">is</tspan>.</text>
+</svg>

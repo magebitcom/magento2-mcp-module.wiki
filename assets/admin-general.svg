@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 460" role="img" aria-label="Magento admin — Stores → Configuration → Magebit → MCP Server, General section. Three fields: Enable MCP Server (Yes), Server Name (Magento MCP), Allow Write Tools (Yes). All marked [global] scope.">
+  <title>Admin config — General</title>
+  <style>
+    .bg { fill: #ffffff; }
+    .sep { stroke: #e3e3e3; stroke-width: 1; }
+    .section { font: 600 22px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #303030; }
+    .label { font: 600 14px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #303030; }
+    .scope { font: 12px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #9c9c9c; }
+    .value { font: 14px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #303030; }
+    .help { font: 13px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #666; }
+    .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+    .input { fill: #ffffff; stroke: #adadad; stroke-width: 1; }
+    .caret { fill: #777; }
+    .chev { fill: none; stroke: #777; stroke-width: 2; }
+    .ring { fill: none; stroke: #adadad; stroke-width: 1; }
+  </style>
+  <rect class="bg" width="1600" height="460"/>
+  <line class="sep" x1="0" y1="1" x2="1600" y2="1"/>
+
+  <text class="section" x="60" y="56">General</text>
+  <circle class="ring" cx="1540" cy="50" r="13"/>
+  <polyline class="chev" points="1532,53 1540,45 1548,53"/>
+
+  <text class="label" x="600" y="128" text-anchor="end">Enable MCP Server</text>
+  <text class="scope" x="600" y="148" text-anchor="end">[global]</text>
+  <rect class="input" x="620" y="110" width="900" height="36" rx="2"/>
+  <text class="value" x="638" y="134">Yes</text>
+  <polygon class="caret" points="1494,127 1510,127 1502,138"/>
+  <text class="help" x="620" y="178">Master kill-switch. When disabled, every <tspan class="mono">POST /mcp</tspan> request returns HTTP 503 before authentication runs. Existing tokens remain intact.</text>
+
+  <text class="label" x="600" y="244" text-anchor="end">Server Name</text>
+  <text class="scope" x="600" y="264" text-anchor="end">[global]</text>
+  <rect class="input" x="620" y="226" width="900" height="36" rx="2"/>
+  <text class="value" x="638" y="250">Magento MCP</text>
+  <text class="help" x="620" y="294">Advertised to MCP clients via <tspan class="mono">initialize.serverInfo.name</tspan>. Defaults to <tspan class="mono">Magebit MCP</tspan>; override per deployment so operators and AI</text>
+  <text class="help" x="620" y="312">clients can tell staging from production at a glance.</text>
+
+  <text class="label" x="600" y="378" text-anchor="end">Allow Write Tools</text>
+  <text class="scope" x="600" y="398" text-anchor="end">[global]</text>
+  <rect class="input" x="620" y="360" width="900" height="36" rx="2"/>
+  <text class="value" x="638" y="384">Yes</text>
+  <polygon class="caret" points="1494,377 1510,377 1502,388"/>
+  <text class="help" x="620" y="428">Global override. A token's <tspan font-style="italic">Allow write tools</tspan> flag is only honoured when this is <tspan font-weight="700">Yes</tspan>.</text>
+</svg>

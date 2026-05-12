@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 240" role="img" aria-label="Magento admin — Stores → Configuration → Magebit → MCP Server, Rate Limiting section. One field: Enable Rate Limiting (default No). Caps how many tools/call requests a single admin user may issue against a single tool per minute. Counters keyed per (admin user, tool).">
+  <title>Admin config — Rate Limiting</title>
+  <style>
+    .bg { fill: #ffffff; }
+    .sep { stroke: #e3e3e3; stroke-width: 1; }
+    .section { font: 600 22px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #303030; }
+    .label { font: 600 14px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #303030; }
+    .scope { font: 12px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #9c9c9c; }
+    .value { font: 14px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #303030; }
+    .help { font: 13px 'Open Sans', 'Helvetica Neue', Arial, sans-serif; fill: #666; }
+    .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+    .input { fill: #ffffff; stroke: #adadad; stroke-width: 1; }
+    .caret { fill: #777; }
+    .chev { fill: none; stroke: #777; stroke-width: 2; }
+    .ring { fill: none; stroke: #adadad; stroke-width: 1; }
+  </style>
+  <rect class="bg" width="1600" height="240"/>
+  <line class="sep" x1="0" y1="1" x2="1600" y2="1"/>
+
+  <text class="section" x="60" y="56">Rate Limiting</text>
+  <circle class="ring" cx="1540" cy="50" r="13"/>
+  <polyline class="chev" points="1532,53 1540,45 1548,53"/>
+
+  <text class="label" x="600" y="130" text-anchor="end">Enable Rate Limiting</text>
+  <text class="scope" x="600" y="150" text-anchor="end">[global]</text>
+  <rect class="input" x="620" y="112" width="900" height="36" rx="2"/>
+  <text class="value" x="638" y="136">No</text>
+  <polygon class="caret" points="1494,129 1510,129 1502,140"/>
+  <text class="help" x="620" y="182">Caps how many <tspan class="mono">tools/call</tspan> requests a single admin user may issue against a single tool per minute. Leave off for unlimited traffic.</text>
+  <text class="help" x="620" y="200">Counters are keyed per <tspan font-style="italic">(admin user, tool)</tspan> — multiple bearer tokens owned by the same admin share a budget.</text>
+</svg>
