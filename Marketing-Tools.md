@@ -17,6 +17,14 @@ All marketing tools are namespaced `marketing.*` and follow the same conventions
 - Every write also enforces the **underlying** admin ACL: catalog-rule writes assert `Magento_CatalogRule::promo_catalog`; cart-rule and coupon writes assert `Magento_SalesRule::quote`.
 - Read responses are composed from field resolvers (`CatalogRuleFieldResolverInterface` / `CartRuleFieldResolverInterface` / `CouponFieldResolverInterface`). Third-party modules can register their own resolvers to add fields to any response without forking the tool.
 
+## Sample session — "what sales rules do we currently have active?"
+
+A store owner asks the AI to pull the currently-running promotions. The AI lists active cart price rules, summarising each by name, discount mechanic, coupon requirement, and usage so far.
+
+![Sample MCP session — operator asks what sales rules are currently active; the AI calls marketing.cart_rule.list and reports four active cart price rules including buy-X-get-Y, free shipping, percentage off, and a coupon-gated discount.](assets/cart-rules-list-example.svg)
+
+One tool call, no writes — and the same shape works for `marketing.catalog_rule.list` if you want product-level discounts instead of cart-level.
+
 ## Tool catalog
 
 | Tool | Mode | ACL | Underlying ACL |

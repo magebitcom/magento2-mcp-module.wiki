@@ -18,6 +18,14 @@ All order tools are namespaced `sales.order.*` and follow the same conventions:
 - Every per-entity tool accepts **either** the numeric primary id (`order_id`, `invoice_id`, `shipment_id`, `credit_memo_id`) **or** the human-visible `*_increment_id` (e.g. `000000001`).
 - Read responses are composed from field resolvers (`OrderFieldResolverInterface`, `InvoiceFieldResolverInterface`, `ShipmentFieldResolverInterface`, `CreditMemoFieldResolverInterface`, `OrderCommentFieldResolverInterface`). Third-party modules can register their own resolvers to add fields to any response without forking the tool.
 
+## Sample session — "find the last order by this customer and issue a full refund"
+
+The headline workflow for support: pull a customer's most recent order, confirm it's eligible, refund it. The AI lists the customer's orders sorted by `created_at DESC`, summarises the candidate, pauses for confirmation (refunds aren't reversible), and on approval calls `sales.order.credit_memo.create` with `is_online: true` so the payment gateway processes the refund.
+
+![Sample MCP session — operator asks the AI to find the last order placed by a customer email and issue a full refund; the AI lists the customer's orders, identifies the most recent eligible one, asks for confirmation since refunds are irreversible, and on approval calls sales.order.credit_memo.create to issue the credit memo.](assets/order-refund-example.svg)
+
+Two tool calls, one confirmation. Partial refunds use the same flow — pass `items: [{item_id, qty}]` to `credit_memo.create`. Offline refunds (no gateway call) use `is_online: false`.
+
 ## Tool catalog
 
 | Tool | Mode | ACL | Underlying ACL |

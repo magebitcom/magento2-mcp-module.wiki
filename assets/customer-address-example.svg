@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="Sample MCP session: an operator asks for the shipping address of a customer by email; the AI flags the request as personal data, calls customer.customer.get with email lookup, reports the on-file address registered as both default billing and shipping, and points out that the account email and address name do not match.">
+  <title>Sample MCP session — look up a customer shipping address</title>
+
+  <!-- Background -->
+  <rect width="1200" height="720" fill="#001941"/>
+
+  <!-- Left accent stripe -->
+  <rect x="0" y="0" width="6" height="720" fill="#006fee"/>
+
+  <!-- Terminal-window dots -->
+  <rect x="60" y="48" width="10" height="10" fill="#f03c00"/>
+  <rect x="82" y="48" width="10" height="10" fill="#fa9600"/>
+  <rect x="104" y="48" width="10" height="10" fill="#00c864"/>
+
+  <!-- Body -->
+  <g font-family="ui-monospace, 'SF Mono', 'Menlo', 'Consolas', 'Liberation Mono', monospace" font-size="18">
+
+    <!-- User prompt -->
+    <text x="60" y="110">
+      <tspan fill="#78e1ff" font-weight="500">&gt;</tspan>
+      <tspan fill="#FFFFFF" dx="14">What's the shipping address for cecile.kuhic@example.org?</tspan>
+    </text>
+
+    <!-- PII pause -->
+    <text x="60" y="170">
+      <tspan fill="#fa9600" font-weight="500">Heads-up:</tspan>
+      <tspan fill="#FFFFFF" dx="6">personal contact info — assuming this is for a legitimate business reason</tspan>
+    </text>
+    <text x="60" y="198" fill="#FFFFFF">(fulfilling an order, customer-service inquiry), here you go:</text>
+
+    <!-- Tool call -->
+    <text x="60" y="252">
+      <tspan fill="#aaaaff">→ customer.customer.get</tspan>
+      <tspan fill="#cccccc" dx="20">{ email: </tspan>
+      <tspan fill="#78e1ff">"cecile.kuhic@example.org"</tspan>
+      <tspan fill="#cccccc"> }</tspan>
+    </text>
+    <text x="60" y="280">
+      <tspan fill="#00c864" dx="20">  ✓ matched customer id 5</tspan>
+    </text>
+
+    <!-- Headline -->
+    <text x="60" y="338">
+      <tspan fill="#FFFFFF" font-weight="600">Bradly Hahn</tspan>
+      <tspan fill="#cccccc" dx="8">(customer id</tspan>
+      <tspan fill="#78e1ff" dx="6">5</tspan>
+      <tspan fill="#cccccc">) — one address on file,</tspan>
+    </text>
+    <text x="60" y="366" fill="#cccccc">set as both default billing and default shipping:</text>
+
+    <!-- Address card -->
+    <rect x="60" y="396" width="6" height="148" fill="#006fee"/>
+    <text x="92" y="426" fill="#FFFFFF">7061 Mohamed Station Suite 355</text>
+    <text x="92" y="454" fill="#FFFFFF">Medhurstfurt, California 85689</text>
+    <text x="92" y="482" fill="#FFFFFF">United States</text>
+    <text x="92" y="528">
+      <tspan fill="#cccccc">Phone:</tspan>
+      <tspan fill="#78e1ff" dx="6">+1-719-254-4811</tspan>
+    </text>
+
+    <!-- Mismatch note -->
+    <text x="60" y="600">
+      <tspan fill="#fa9600" font-weight="500">Worth flagging:</tspan>
+      <tspan fill="#FFFFFF" dx="6">the account email is</tspan>
+      <tspan fill="#78e1ff" dx="6">cecile.kuhic@example.org</tspan>
+      <tspan fill="#FFFFFF">,</tspan>
+    </text>
+    <text x="60" y="628" fill="#FFFFFF">but the address is registered to <tspan font-style="italic">Bradly Hahn</tspan>. Could be a shared household</text>
+    <text x="60" y="656" fill="#FFFFFF">account, but if you were expecting "Cecile," confirm before shipping.</text>
+  </g>
+</svg>

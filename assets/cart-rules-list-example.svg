@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" role="img" aria-label="Sample MCP session: an operator asks what sales rules are currently active; the AI calls marketing.cart_rule.list and reports four active cart price rules including buy-X-get-Y, free shipping, percentage off, and a coupon-gated discount.">
+  <title>Sample MCP session — list active cart price rules</title>
+
+  <!-- Background -->
+  <rect width="1200" height="740" fill="#001941"/>
+
+  <!-- Left accent stripe -->
+  <rect x="0" y="0" width="6" height="740" fill="#006fee"/>
+
+  <!-- Terminal-window dots -->
+  <rect x="60" y="48" width="10" height="10" fill="#f03c00"/>
+  <rect x="82" y="48" width="10" height="10" fill="#fa9600"/>
+  <rect x="104" y="48" width="10" height="10" fill="#00c864"/>
+
+  <!-- Body -->
+  <g font-family="ui-monospace, 'SF Mono', 'Menlo', 'Consolas', 'Liberation Mono', monospace" font-size="18">
+
+    <!-- User prompt -->
+    <text x="60" y="110">
+      <tspan fill="#78e1ff" font-weight="500">&gt;</tspan>
+      <tspan fill="#FFFFFF" dx="14">What sales rules do we currently have active?</tspan>
+    </text>
+
+    <!-- Tool calls -->
+    <text x="60" y="170">
+      <tspan fill="#aaaaff">→ marketing.cart_rule.list</tspan>
+      <tspan fill="#cccccc" dx="20">{ filters: [{ field: </tspan>
+      <tspan fill="#78e1ff">"is_active"</tspan>
+      <tspan fill="#cccccc">, value: </tspan>
+      <tspan fill="#78e1ff">true</tspan>
+      <tspan fill="#cccccc"> }] }</tspan>
+    </text>
+    <text x="60" y="198">
+      <tspan fill="#00c864" dx="20">  ✓ 4 active rules</tspan>
+    </text>
+
+    <!-- Headline -->
+    <text x="60" y="252" fill="#FFFFFF" font-weight="600">You have 4 active cart price rules</text>
+
+    <!-- Rule 1 -->
+    <text x="60" y="306">
+      <tspan fill="#aaaaff" font-weight="500">1.</tspan>
+      <tspan fill="#FFFFFF" font-weight="600" dx="10">Buy 3 tee shirts and get the 4th free</tspan>
+      <tspan fill="#cccccc" dx="6">(id</tspan>
+      <tspan fill="#78e1ff" dx="6">1</tspan>
+      <tspan fill="#cccccc">)</tspan>
+    </text>
+    <text x="92" y="334" fill="#cccccc">— buy-X-get-Y promotion, no coupon required. Used 2 times.</text>
+
+    <!-- Rule 2 -->
+    <text x="60" y="380">
+      <tspan fill="#aaaaff" font-weight="500">2.</tspan>
+      <tspan fill="#FFFFFF" font-weight="600" dx="10">Spend $50 or more — shipping is free!</tspan>
+      <tspan fill="#cccccc" dx="6">(id</tspan>
+      <tspan fill="#78e1ff" dx="6">2</tspan>
+      <tspan fill="#cccccc">)</tspan>
+    </text>
+    <text x="92" y="408" fill="#cccccc">— free shipping over $50, no coupon required. Not yet used.</text>
+
+    <!-- Rule 3 -->
+    <text x="60" y="454">
+      <tspan fill="#aaaaff" font-weight="500">3.</tspan>
+      <tspan fill="#FFFFFF" font-weight="600" dx="10">20% OFF every $200-plus purchase!</tspan>
+      <tspan fill="#cccccc" dx="6">(id</tspan>
+      <tspan fill="#78e1ff" dx="6">3</tspan>
+      <tspan fill="#cccccc">)</tspan>
+    </text>
+    <text x="92" y="482" fill="#cccccc">— 20% off carts over $200, no coupon required. Not yet used.</text>
+
+    <!-- Rule 4 -->
+    <text x="60" y="528">
+      <tspan fill="#aaaaff" font-weight="500">4.</tspan>
+      <tspan fill="#FFFFFF" font-weight="600" dx="10">$4 Luma water bottle (save 70%)</tspan>
+      <tspan fill="#cccccc" dx="6">(id</tspan>
+      <tspan fill="#78e1ff" dx="6">4</tspan>
+      <tspan fill="#cccccc">)</tspan>
+    </text>
+    <text x="92" y="556" fill="#cccccc">— 70% off, requires coupon code (one use per customer). Not yet used.</text>
+
+    <!-- Note -->
+    <text x="60" y="616" fill="#FFFFFF">All four apply to website 1, are open to every customer group (Not Logged In, General,</text>
+    <text x="60" y="644" fill="#FFFFFF">Wholesale, Retailer), and have no start/end date set — they run indefinitely until you</text>
+    <text x="60" y="672" fill="#FFFFFF">disable them.</text>
+
+    <!-- CTA -->
+    <text x="60" y="720" fill="#00c864" font-weight="500">Want me to also pull active catalog price rules, or drill into the conditions/coupon codes?</text>
+  </g>
+</svg>

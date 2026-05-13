@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" role="img" aria-label="Sample MCP session: an operator asks the AI to find the last order placed by a customer email and issue a full refund; the AI lists the customer's orders, identifies the most recent eligible one, asks for confirmation since refunds are irreversible, and on approval calls sales.order.credit_memo.create to issue the credit memo.">
+  <title>Sample MCP session — find a customer's last order and issue a full refund</title>
+
+  <!-- Background -->
+  <rect width="1200" height="880" fill="#001941"/>
+
+  <!-- Left accent stripe -->
+  <rect x="0" y="0" width="6" height="880" fill="#006fee"/>
+
+  <!-- Terminal-window dots -->
+  <rect x="60" y="48" width="10" height="10" fill="#f03c00"/>
+  <rect x="82" y="48" width="10" height="10" fill="#fa9600"/>
+  <rect x="104" y="48" width="10" height="10" fill="#00c864"/>
+
+  <!-- Body -->
+  <g font-family="ui-monospace, 'SF Mono', 'Menlo', 'Consolas', 'Liberation Mono', monospace" font-size="18">
+
+    <!-- User prompt -->
+    <text x="60" y="110">
+      <tspan fill="#78e1ff" font-weight="500">&gt;</tspan>
+      <tspan fill="#FFFFFF" dx="14">Please find the last order made by keara38@example.com and issue a full refund</tspan>
+    </text>
+
+    <!-- Tool call: list orders -->
+    <text x="60" y="170">
+      <tspan fill="#aaaaff">→ sales.order.list</tspan>
+      <tspan fill="#cccccc" dx="20">{ filters: [{ field: </tspan>
+      <tspan fill="#78e1ff">"customer_email"</tspan>
+      <tspan fill="#cccccc">, value: </tspan>
+      <tspan fill="#78e1ff">"keara38@example.com"</tspan>
+      <tspan fill="#cccccc"> }],</tspan>
+    </text>
+    <text x="60" y="198">
+      <tspan fill="#cccccc" dx="20">  sort_by: </tspan>
+      <tspan fill="#78e1ff">"created_at"</tspan>
+      <tspan fill="#cccccc">, sort_order: </tspan>
+      <tspan fill="#78e1ff">"DESC"</tspan>
+      <tspan fill="#cccccc">, page_size: </tspan>
+      <tspan fill="#78e1ff">1</tspan>
+      <tspan fill="#cccccc"> }</tspan>
+    </text>
+    <text x="60" y="226">
+      <tspan fill="#00c864" dx="20">  ✓ 1 order</tspan>
+    </text>
+
+    <!-- Found summary -->
+    <text x="60" y="284" fill="#FFFFFF">Found it — Asa Gulgowski's most recent order:</text>
+
+    <text x="92" y="324">
+      <tspan fill="#aaaaff">·</tspan>
+      <tspan fill="#FFFFFF" font-weight="600" dx="10">Order #000000085</tspan>
+      <tspan fill="#FFFFFF" dx="6">, placed</tspan>
+      <tspan fill="#78e1ff" dx="6">2026-05-11</tspan>
+    </text>
+    <text x="92" y="352">
+      <tspan fill="#aaaaff">·</tspan>
+      <tspan fill="#FFFFFF" font-weight="600" dx="10">Grand total:</tspan>
+      <tspan fill="#78e1ff" dx="6">$70.00</tspan>
+      <tspan fill="#cccccc" dx="6">(fully paid and invoiced)</tspan>
+    </text>
+    <text x="92" y="380">
+      <tspan fill="#aaaaff">·</tspan>
+      <tspan fill="#FFFFFF" font-weight="600" dx="10">Status:</tspan>
+      <tspan fill="#00c864" dx="6">complete</tspan>
+    </text>
+    <text x="92" y="408">
+      <tspan fill="#aaaaff">·</tspan>
+      <tspan fill="#FFFFFF" font-weight="600" dx="10">Already refunded:</tspan>
+      <tspan fill="#78e1ff" dx="6">$0</tspan>
+    </text>
+
+    <!-- Pause before write -->
+    <text x="60" y="464" fill="#FFFFFF">This one is eligible for a full credit memo. Before I issue it, I want to confirm —</text>
+    <text x="60" y="492">
+      <tspan fill="#fa9600" font-weight="500">refunds aren't reversible.</tspan>
+    </text>
+
+    <!-- Confirmation prompt -->
+    <rect x="60" y="528" width="1080" height="156" rx="6" fill="#022357" stroke="#006fee" stroke-width="1.5"/>
+    <text x="84" y="560" fill="#78e1ff" font-weight="600">Confirm action</text>
+    <text x="84" y="592" fill="#FFFFFF">Issue a full refund of <tspan fill="#78e1ff">$70.00</tspan> on order <tspan fill="#78e1ff">#000000085</tspan>?</text>
+    <text x="84" y="632">
+      <tspan fill="#aaaaff">[1]</tspan>
+      <tspan fill="#FFFFFF" dx="10">Yes, issue the full $70 refund</tspan>
+      <tspan fill="#cccccc" dx="12">←</tspan>
+    </text>
+    <text x="84" y="660">
+      <tspan fill="#aaaaff">[2]</tspan>
+      <tspan fill="#cccccc" dx="10">Show me the line items first</tspan>
+      <tspan fill="#aaaaff" dx="32">[3]</tspan>
+      <tspan fill="#cccccc" dx="10">Cancel</tspan>
+    </text>
+
+    <!-- Tool call after approval -->
+    <text x="60" y="734">
+      <tspan fill="#aaaaff">→ sales.order.credit_memo.create</tspan>
+      <tspan fill="#cccccc" dx="20">{ order_increment_id: </tspan>
+      <tspan fill="#78e1ff">"000000085"</tspan>
+      <tspan fill="#cccccc">, is_online: </tspan>
+      <tspan fill="#78e1ff">true</tspan>
+      <tspan fill="#cccccc"> }</tspan>
+    </text>
+    <text x="60" y="762">
+      <tspan fill="#00c864" dx="20">  ✓ credit memo #000000028 created · $70.00 refunded to original payment</tspan>
+    </text>
+
+    <!-- Closing -->
+    <text x="60" y="820" fill="#FFFFFF">Refund issued. The customer's payment processor will reflect the credit within a few</text>
+    <text x="60" y="848" fill="#FFFFFF">business days — order #000000085 is now in <tspan fill="#78e1ff">closed</tspan> status.</text>
+  </g>
+</svg>

@@ -17,6 +17,22 @@ All customer tools are namespaced `customer.*` and follow the same conventions:
 - Every write also enforces the **underlying** `Magento_Customer::*` admin ACL — so MCP can never do what the admin UI would forbid for the same role.
 - Read responses are composed from field resolvers (`CustomerFieldResolverInterface` / `AddressFieldResolverInterface` / `GroupFieldResolverInterface`). Third-party modules can register their own resolvers to add fields to any response without forking the tool.
 
+## Sample session — "how many registered customers do we have?"
+
+The quickest kind of customer question — a count. The AI calls `customer.customer.list` with a one-row page so it can read `total_count` without paying to hydrate the whole roster.
+
+![Sample MCP session — operator asks how many registered customers the store has; the AI calls customer.customer.list and reports 102 registered customers, offering to break the number down by group, signup date, or activity.](assets/customer-count-example.svg)
+
+The same shape — `list` with a tight `page_size` and a relevant `filters` block — is how you'd ask "how many customers in the Wholesale group?", "how many signed up this month?", or "how many have placed at least one order?".
+
+## Sample session — "what's the shipping address for cecile.kuhic@example.org?"
+
+Address lookups are the everyday support workflow. The AI flags the request as personal data (so the operator can confirm a legitimate business reason), looks the customer up by email via `customer.customer.get`, and returns the address — but also points out that the account email and the address name don't match, which is the kind of mismatch an admin would otherwise miss.
+
+![Sample MCP session — operator asks for the shipping address of a customer by email; the AI flags the request as personal data, calls customer.customer.get with email lookup, reports the on-file address registered as both default billing and shipping, and points out that the account email and address name do not match.](assets/customer-address-example.svg)
+
+When `customer/account_share/scope` is per-website, add `website_id` to the lookup so the email resolves to the right customer record.
+
 ## Tool catalog
 
 | Tool | Mode | ACL | Underlying ACL |
