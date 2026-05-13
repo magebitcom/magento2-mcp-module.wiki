@@ -3,7 +3,7 @@ The base `Magebit_Mcp` module ships **13 system tools** that let an MCP-connecte
 All system tools are namespaced `system.*` and follow the same conventions:
 
 - Every tool is gated by its own admin-role ACL under `Magebit_Mcp::tools` — the same admin role you give the token-issuing user must grant the tool's resource.
-- Write tools require **both** `Allow Write Tools` (store config) **and** `allow_writes` on the token. See [[Configuration]] for the full write-gate explanation.
+- Write tools require **both** `Allow Write Tools` (store config) **and** `allow_writes` on the token. See [[Setup]] for the full write-gate explanation.
 - Write tools advertise `requires_confirmation: true`, so clients that support user confirmation (Claude Desktop, Claude Web) prompt the operator before running.
 - Tools that wrap an existing admin-UI capability (cache, indexer, notification list) also enforce the **underlying** admin ACL — so MCP can never do what the admin UI would forbid for that same role.
 

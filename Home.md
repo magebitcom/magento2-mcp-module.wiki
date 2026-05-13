@@ -6,9 +6,15 @@ For protocol-level detail and installation snippets, see the [project README](ht
 
 ## Getting started
 
-- [[1.-Setup]] — install the module, review the settings, and connect your first AI client (bearer token or OAuth 2.1). Start here.
+- [Quick Setup](https://magebitcom.github.io/magento2-mcp-module/quick-setup/) — interactive, step-by-step wizard. Pick your AI client and copy/paste your way through install + connect. The fastest path if you just want it working.
+- [[Setup]] — the long-form setup reference. Walks through every admin setting, the OAuth and bearer-token flows, and the trade-offs between them. Read this once you've got something connected, or if you need the detail.
 
 ## Tool catalogs
 
 - [[System Tools|System-Tools]] — the 13 `system.*` tools shipped by the base module (stores, configuration, cache, indexer, notifications).
+- [[Catalog Tools|Catalog-Tools]] — the 10 `catalog.*` tools shipped by the `magento2-mcp-catalog-tools` sub-module (products and categories — read, search, create, update, delete).
 - [[CMS Tools|CMS-Tools]] — the 10 `cms.*` tools shipped by the `magento2-mcp-cms-tools` sub-module (CMS pages and blocks — read, search, create, update, delete).
+- [[Customer Tools|Customer-Tools]] — the 15 `customer.*` tools shipped by the `magento2-mcp-customer-tools` sub-module (customers, addresses, groups, and account management).
+- [[Marketing Tools|Marketing-Tools]] — the 13 `marketing.*` tools shipped by the `magento2-mcp-marketing-tools` sub-module (catalog price rules, cart price rules, coupons).
+- [[Order Tools|Order-Tools]] — the 18 `sales.*` tools shipped by the `magento2-mcp-order-tools` sub-module (orders, invoices, shipments, credit memos, comments, payments).
+- [[Report Tools|Report-Tools]] — the 25 `reports.*` tools shipped by the `magento2-mcp-report-tools` sub-module (cart, marketing, review, sales, customer, product, dashboard, and statistics refresh).

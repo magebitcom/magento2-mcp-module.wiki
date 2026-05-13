@@ -74,26 +74,29 @@ Leave the defaults. They're correct.
 
 For hosted AI agents — Claude Web, ChatGPT, agent platforms. Operators sign in to Magento and tick what they're sharing, like *"Sign in with Google"*.
 
-1. Go to **System → MCP → OAuth Clients** → **Add Client**.
-2. Fill in:
-   - **Client Name** — e.g. *Claude Web*. Shown on the consent screen.
-   - **Redirect URI** — copy this from the AI agent's docs. (For Claude: `https://claude.ai/api/mcp/auth_callback`. For ChatGPT: `https://chatgpt.com/connector_platform_oauth_redirect`.)
-   - **Allowed Scopes** — tick **`mcp:read`**. Add **`mcp:write`** only if you want this agent to be able to change data.
-3. **Save**. The page now shows a **Client ID** and **Client Secret** — copy both into the AI agent's settings. The secret is shown only once.
+1. Go to **System → MCP → OAuth Clients** → **Add New Client**.
+2. On the **Client Info** tab, fill in:
+   - **Preset** — pick *Claude Web* to autofill Name and Redirect URIs. Pick *Custom* for anything else and fill the fields manually.
+   - **Name** — e.g. *Claude Web*. Shown on the consent screen.
+   - **Redirect URIs** — one URI per line. Must match exactly what the AI agent uses — no trailing slash. Examples:
+     - **Claude Web:** `https://claude.ai/api/mcp/auth_callback` (provided by the Claude Web preset).
+     - **ChatGPT:** ChatGPT generates a *per-app* callback URL like `https://chatgpt.com/connector/oauth/<random-id>`. Open the *New App* dialog in ChatGPT first, expand **Advanced OAuth settings**, copy the **Callback URL** value shown there, and paste it here. There is no static ChatGPT preset because the URL is unique per app.
+3. Open the **Allowed Tools** tab. Tick the tools this client is allowed to invoke (or click **Allow All** for the full set). Nothing is ticked by default. Selecting any **write** tool here implicitly enables `mcp:write` for this client at runtime; selecting only read tools keeps it on `mcp:read`. The token-issuing admin's own role still constrains what they can actually approve at consent time.
+4. Click **Save Client**. The next screen shows the **Client ID** and **Client Secret** — copy both into the AI agent's settings. The secret is shown only once; if you lose it, delete the client and create a new one.
 
-That's it. Anyone with a Magento admin login can now click **Connect Magento** in the AI agent, sign in, and tick which scopes they're granting. Each session shows up in **System → MCP → Connections** — revoke from there.
+That's it. Anyone with a Magento admin login can now click **Connect** in the AI agent, sign in, and tick which scopes they're granting. Each session shows up in **System → MCP → Connections** — revoke from there.
 
 ## 4. Connect with a bearer token *(for desktop and scripts)*
 
 For Cursor, Claude Code, or custom scripts — anything that can't use OAuth.
 
-1. Go to **System → MCP → Connections** → **Create Connection**.
-2. Fill in:
-   - **Name** — your label, e.g. *Claude Desktop — laptop*.
-   - **Admin User** — the AI inherits this user's permissions. Best practice: a dedicated admin user with a tight role.
-   - **Allow write tools** — leave **off** for read-only.
-   - **Expires** — optional.
-3. **Save**. The token shows once — copy it now.
+1. Go to **System → MCP → Connections** → **New Connection**.
+2. On the **Token Info** tab, fill in:
+   - **Admin User** *(required)* — the token inherits this user's permissions. Best practice: a dedicated admin user with a tight role.
+   - **Name** *(required)* — your label, e.g. *Cursor — laptop*.
+   - **Expires At (UTC)** — optional. Leave blank for a non-expiring token.
+   - **Allow Write Tools** — set to **Yes** to let the AI change data; leave **No** for read-only.
+3. Click **Save**. The next screen shows the token *once* — copy it now.
 4. In the AI client, paste:
 
 | Setting | Value |
