@@ -6,7 +6,7 @@ For protocol-level detail and installation snippets, see the [project README](ht
 
 ## Getting started
 
-- [[Setup]] — install the module, review the settings, and connect your first AI client (bearer token or OAuth 2.1). Start here.
+- [[1.-Setup]] — install the module, review the settings, and connect your first AI client (bearer token or OAuth 2.1). Start here.
 
 ## Tool catalogs
 
