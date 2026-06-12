@@ -18,3 +18,4 @@ For protocol-level detail and installation snippets, see the [project README](ht
 - [[Marketing Tools|Marketing-Tools]] — the 13 `marketing.*` tools shipped by the `magento2-mcp-marketing-tools` sub-module (catalog price rules, cart price rules, coupons).
 - [[Order Tools|Order-Tools]] — the 18 `sales.*` tools shipped by the `magento2-mcp-order-tools` sub-module (orders, invoices, shipments, credit memos, comments, payments).
 - [[Report Tools|Report-Tools]] — the 25 `reports.*` tools shipped by the `magento2-mcp-report-tools` sub-module (cart, marketing, review, sales, customer, product, dashboard, and statistics refresh).
+- [[Google Analytics Tools|Google-Analytics-Tools]] — the 7 `google_analytics.*` tools shipped by the `magento2-mcp-google-analytics-tools` sub-module (GA4 property discovery, Core / Realtime / Funnel reports — read-only, OAuth-connected).
