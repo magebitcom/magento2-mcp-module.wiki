@@ -11,11 +11,13 @@ For protocol-level detail and installation snippets, see the [project README](ht
 
 ## Tool catalogs
 
-- [[System Tools|System-Tools]] — the 13 `system.*` tools shipped by the base module (stores, configuration, cache, indexer, notifications).
+- [[System Tools|System-Tools]] — the 19 `system.*` tools shipped by the base module (identity, stores, configuration read/write, cache, indexer, scheduled jobs, logs, notifications).
 - [[Catalog Tools|Catalog-Tools]] — the 10 `catalog.*` tools shipped by the `magento2-mcp-catalog-tools` sub-module (products and categories — read, search, create, update, delete).
 - [[CMS Tools|CMS-Tools]] — the 10 `cms.*` tools shipped by the `magento2-mcp-cms-tools` sub-module (CMS pages and blocks — read, search, create, update, delete).
 - [[Customer Tools|Customer-Tools]] — the 15 `customer.*` tools shipped by the `magento2-mcp-customer-tools` sub-module (customers, addresses, groups, and account management).
 - [[Marketing Tools|Marketing-Tools]] — the 13 `marketing.*` tools shipped by the `magento2-mcp-marketing-tools` sub-module (catalog price rules, cart price rules, coupons).
-- [[Order Tools|Order-Tools]] — the 18 `sales.*` tools shipped by the `magento2-mcp-order-tools` sub-module (orders, invoices, shipments, credit memos, comments, payments).
+- [[Order Tools|Order-Tools]] — the 19 `sales.*` tools shipped by the `magento2-mcp-order-tools` sub-module (orders, line items, invoices, shipments, credit memos, comments, payments).
+- [[Tax Tools|Tax-Tools]] — the 18 `tax.*` and `directory.currency.*` tools shipped by the `magento2-mcp-tax-tools` sub-module (tax rates, rules, classes, and currency exchange rates).
 - [[Report Tools|Report-Tools]] — the 25 `reports.*` tools shipped by the `magento2-mcp-report-tools` sub-module (cart, marketing, review, sales, customer, product, dashboard, and statistics refresh).
 - [[Google Analytics Tools|Google-Analytics-Tools]] — the 7 `google_analytics.*` tools shipped by the `magento2-mcp-google-analytics-tools` sub-module (GA4 property discovery, Core / Realtime / Funnel reports — read-only, OAuth-connected).
+- [[Database Tools|DB-Tools]] — the single `db.query` tool shipped by the `magento2-mcp-db-tools` sub-module (guarded read-only SQL). **Read the warning on that page before installing** — it grants bulk database read access and ships disabled for that reason.

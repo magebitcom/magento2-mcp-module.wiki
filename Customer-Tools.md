@@ -16,6 +16,7 @@ All customer tools are namespaced `customer.*` and follow the same conventions:
 - Every write advertises `requires_confirmation: true` (except `customer.account.resend_confirmation`, which is write-classified but does not prompt) so clients that support user confirmation (Claude Desktop, Claude Web) prompt the operator before running.
 - Every write also enforces the **underlying** `Magento_Customer::*` admin ACL — so MCP can never do what the admin UI would forbid for the same role.
 - Read responses are composed from field resolvers (`CustomerFieldResolverInterface` / `AddressFieldResolverInterface` / `GroupFieldResolverInterface`). Third-party modules can register their own resolvers to add fields to any response without forking the tool.
+- **List-tool `filters` publish typed sub-schemas.** Every supported filter key advertises its own type and allowed values in the tool schema, so a connected AI sees what each filter expects rather than guessing at an untyped bag — which means fewer malformed calls and retries. Unknown keys are still accepted and handed to registered filter translators. This needs base module `Magebit_Mcp` **^1.1**, which recent versions of this pack require.
 
 ## Sample session — "how many registered customers do we have?"
 

@@ -15,6 +15,7 @@ All report tools are namespaced `reports.*` and follow the same conventions:
 - The two write tools (`reports.statistics.refresh_recent`, `reports.statistics.refresh_lifetime`) require **both** `Allow Write Tools` (store config) **and** `allow_writes` on the token, and advertise `requires_confirmation: true`. See [[Setup]] for the full write-gate explanation.
 - Every tool also enforces the **underlying** `Magento_Reports::*` admin ACL — refresh tools assert `Magento_Reports::statistics` — so MCP can never do what the admin UI would forbid for the same role.
 - All list/report tools share a common paging shape — `page` (1-based) and `page_size` capped at **500**, default **100**. This is wider than the other tool packs because report rows are usually narrower than full entities.
+- **Every date argument is strict `YYYY-MM-DD`.** Anything else — including US-style `07/27/2026` or any other locale format — is rejected with a validation error rather than mis-parsed into the wrong range. Some tools previously accepted locale formats and silently read the wrong window; that's now a hard error instead. Dates are evaluated as store-timezone calendar days.
 - These tools do NOT expose `fields` / `exclude` projection — every available column from the underlying Magento report collection is returned. The other tool packs (CMS, Catalog, Customer, Marketing, Order) DO offer projection; this one does not.
 - Numeric values come through typed (int/float, not strings) — `RowSerializer::normalise()` coerces numeric strings on the way out.
 
@@ -70,9 +71,17 @@ Carts that started checkout but were never converted. Includes customer email/na
 
 | Name | Type | Required | Notes |
 |---|---|---|---|
+| `from` | string | no | Lower bound on last-updated date (`YYYY-MM-DD`), as a store-timezone calendar day. |
+| `to` | string | no | Upper bound on last-updated date (`YYYY-MM-DD`). |
 | `store_id` | array of int | no | Store-view ids. Omit for all stores. |
 | `page` | integer | no | 1-based. Default 1. |
 | `page_size` | integer | no | Capped at 500. Default 100. |
+
+Three things changed here recently, and all are worth knowing:
+
+- **`from` / `to` are new**, and filter on `updated_at` — the cart's last activity, not when it was created. This is what makes "abandoned carts from last week" answerable in one call.
+- **`page_size` is now actually enforced.** Earlier versions could return the entire unbounded result set, so a store with a large abandoned-cart table may see this tool return far fewer rows than it used to. Page through it rather than assuming the first response is everything.
+- **`remote_ip` is no longer returned.** Customer IP addresses were dropped from the response.
 
 ## Marketing reports
 

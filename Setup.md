@@ -1,6 +1,8 @@
 # Setup
 
-Four steps: **install**, **configure**, **connect**. About 10 minutes start to finish.
+Three steps: **install**, **configure**, **connect** — steps 3 and 4 below are two alternative ways to do that last one. About 10 minutes start to finish.
+
+**Not connecting?** Two browser-based tools diagnose it without a developer: the [Connection Checker](https://magebitcom.github.io/magento2-mcp-module/quick-setup/diagnose.html) probes your store's MCP endpoints and flags redirects, unreachable hosts and base-URL mismatches, and the [MCP Inspector guide](https://magebitcom.github.io/magento2-mcp-module/quick-setup/inspector.html) walks through verifying OAuth sign-in and bearer-token access end to end.
 
 ## 1. Install
 
@@ -22,9 +24,13 @@ composer require magebitcom/magento2-mcp-customer-tools
 composer require magebitcom/magento2-mcp-cms-tools
 composer require magebitcom/magento2-mcp-marketing-tools
 composer require magebitcom/magento2-mcp-report-tools
+composer require magebitcom/magento2-mcp-tax-tools
+composer require magebitcom/magento2-mcp-google-analytics-tools
 ```
 
 After each one, your developer runs `bin/magento setup:upgrade` again.
+
+There is a ninth pack, `magebitcom/magento2-mcp-db-tools`, which exposes read-only SQL against your database. It is deliberately left off this list: it grants bulk read access to store data and ships disabled. Read [[Database Tools|DB-Tools]] before deciding whether you want it at all.
 
 ## 2. Configure
 
@@ -36,7 +42,7 @@ Open **Stores → Configuration → Magebit → MCP Server**. Defaults are safe 
 
 - **Enable MCP Server** — leave **Yes**. Use this as a kill-switch if you ever need to pause everything.
 - **Server Name** — rename to something recognisable, e.g. *Acme Store — Production*.
-- **Allow Write Tools** — leave **No** for now. Flip on later, once you've tested read-only.
+- **Allow Write Tools** — ships as **Yes**. Switch it to **No** for now and flip it back once you've tested read-only. Nothing can change store data while this is off, whatever a token or OAuth client is allowed.
 
 ### Server Info *(optional)*
 
@@ -67,6 +73,18 @@ Default **90 days** is fine. Leave alone.
 ![OAuth section](assets/admin-oauth.svg)
 
 Leave the defaults. They're correct.
+
+### MCP Configuration Writer *(leave off)*
+
+Controls the one tool that can change store *settings* rather than store *data* — `system.config.set`. It ships **off**, with an **empty** list of writable paths, and both of those are deliberate: turning the tool on and choosing what it may change are two separate decisions.
+
+Leave the whole section alone unless you have a specific setting you want an AI to be able to change. If you do, add that exact config path — no wildcards — to **Allowed Paths**. A protected set defined in code (admin, payment, base URLs, and the MCP module's own settings) is refused whatever you list here. See [[System Tools|System-Tools]] for the full gate list.
+
+### Log Diagnostics *(optional)*
+
+Controls which `var/log` files the `system.log.*` tools may read. Ships with Magento's own logs — `system.log`, `exception.log`, `debug.log`, `cron.log`. Nothing outside this list is readable.
+
+Log lines routinely contain customer personal data and sometimes credentials, so treat adding a file here — and granting the log-tool permissions to a role — as a data-access decision.
 
 **Hit Save Config.**
 
@@ -105,3 +123,28 @@ For Cursor, Claude Code, or custom scripts — anything that can't use OAuth.
 | Authorization header | `Bearer <token>` |
 
 Manage and revoke tokens from **System → MCP → Connections** at any time.
+
+## Narrowing the tool surface *(any time after setup)*
+
+**System → MCP → Tools** lists every registered tool with an Enable/Disable switch. It's the quickest way to shrink what's exposed without touching roles or tokens — turn off anything you don't want *any* client calling, regardless of who's connecting.
+
+A disabled tool is invisible rather than forbidden: it drops out of the tool list a client fetches, and calling it returns the same "no such tool" error an invented name would. A client can't tell the difference between a tool that's switched off and one that was never installed.
+
+> `bin/magento magebit:mcp:tools:list` deliberately keeps listing disabled tools. It reports what the installed modules register; the switch governs what the MCP endpoint serves.
+
+## Who can administer what
+
+The module splits its own admin surface into separate permissions, so the person who mints tokens doesn't have to be the person who reads the audit log:
+
+| Permission | Covers |
+|---|---|
+| `Magebit_Mcp::mcp_tokens` | Create, list, revoke and delete bearer tokens |
+| `Magebit_Mcp::mcp_oauth_clients` | Manage OAuth clients |
+| `Magebit_Mcp::mcp_audit` | View the audit log |
+| `Magebit_Mcp::mcp_tool_management` | Enable and disable individual tools (the page above) |
+| `Magebit_Mcp::mcp_prompts` | Author and edit MCP prompts |
+| `Magebit_Mcp::config` | Change settings under *Stores → Configuration → Magebit → MCP Server* |
+
+Tool-management is deliberately separate from the per-tool permissions under `Magebit_Mcp::tools` — a role can decide which tools are available without being able to run any of them itself.
+
+Each individual tool is also gated by its own permission. Restrict admins to the subset they should be able to drive, and remember that the sub-module packs bring their own resources (`Magebit_McpOrderTools::*`, `Magebit_McpDbTools::*`, and so on). Run `bin/magento magebit:mcp:tools:validate-acl` after installing a pack to confirm every tool's permission resolves.

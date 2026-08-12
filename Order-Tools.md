@@ -1,4 +1,4 @@
-The `magebitcom/magento2-mcp-order-tools` sub-module ships **18 order tools** that let an MCP-connected AI agent read and operate every part of an order's lifecycle — **orders** themselves, **invoices**, **shipments** (with tracking numbers), **credit memos** (refunds), order **comments**, and the order's **payment** + transaction history. The same entities your team manages under **Sales → Orders** and the per-order detail screen in the admin.
+The `magebitcom/magento2-mcp-order-tools` sub-module ships **19 order tools** that let an MCP-connected AI agent read and operate every part of an order's lifecycle — **orders** themselves, **invoices**, **shipments** (with tracking numbers), **credit memos** (refunds), order **comments**, and the order's **payment** + transaction history. The same entities your team manages under **Sales → Orders** and the per-order detail screen in the admin.
 
 Install on top of the base `Magebit_Mcp` module:
 
@@ -17,6 +17,7 @@ All order tools are namespaced `sales.order.*` and follow the same conventions:
 - Every write also enforces the **underlying** `Magento_Sales::*` admin ACL — so MCP can never do what the admin UI would forbid for the same role.
 - Every per-entity tool accepts **either** the numeric primary id (`order_id`, `invoice_id`, `shipment_id`, `credit_memo_id`) **or** the human-visible `*_increment_id` (e.g. `000000001`).
 - Read responses are composed from field resolvers (`OrderFieldResolverInterface`, `InvoiceFieldResolverInterface`, `ShipmentFieldResolverInterface`, `CreditMemoFieldResolverInterface`, `OrderCommentFieldResolverInterface`). Third-party modules can register their own resolvers to add fields to any response without forking the tool.
+- **List-tool `filters` publish typed sub-schemas.** Every supported filter key advertises its own type and allowed values in the tool schema, so a connected AI sees what each filter expects rather than guessing at an untyped bag — which means fewer malformed calls and retries. Unknown keys are still accepted and handed to registered filter translators. This needs base module `Magebit_Mcp` **^1.1**, which recent versions of this pack require.
 
 ## Sample session — "find the last order by this customer and issue a full refund"
 
@@ -32,6 +33,7 @@ Two tool calls, one confirmation. Partial refunds use the same flow — pass `it
 |---|---|---|---|
 | `sales.order.list` | read | `Magebit_McpOrderTools::tool_sales_order_list` | — |
 | `sales.order.get` | read | `Magebit_McpOrderTools::tool_sales_order_get` | — |
+| `sales.order.item.list` | read | `Magebit_McpOrderTools::tool_sales_order_item_list` | — |
 | `sales.order.cancel` | **write** | `Magebit_McpOrderTools::tool_sales_order_cancel` | `Magento_Sales::cancel` |
 | `sales.order.hold` | **write** | `Magebit_McpOrderTools::tool_sales_order_hold` | `Magento_Sales::hold` |
 | `sales.order.unhold` | **write** | `Magebit_McpOrderTools::tool_sales_order_unhold` | `Magento_Sales::unhold` |
@@ -62,7 +64,7 @@ Paginated search across sales orders. Each row composed from `OrderFieldResolver
 | `filter` | object | no | Built-in keys: `status`, `state`, `created_at_from`, `created_at_to`, `grand_total_min`, `grand_total_max`, `customer_email`, `increment_id`, `store_id`, `website_id` (expanded to its store-view ids). Scalar or array (array → IN). |
 | `sort` | object | no | Sortable fields published by `OrderSearchCriteriaBuilder::SORTABLE_FIELDS`. Default `update_time` desc. |
 | `pagination` | object | no | `page` (min 1) and `page_size` (min 1, capped by builder). |
-| `fields` | array of string | no | Whitelist resolver keys. |
+| `fields` | array of string | no | Whitelist resolver keys. Line items are **opt-in per row** — pass `fields: ["items", ...]` to include them. |
 | `exclude` | array of string | no | Drop resolver keys. |
 
 ### `sales.order.get`
@@ -77,6 +79,25 @@ Single order by entity id or increment id. Full resolver pipeline: `identity`, `
 | `increment_id` | string | one-of | Human-visible increment id, e.g. `000000001`. |
 | `fields` | array of string | no | Whitelist. |
 | `exclude` | array of string | no | Drop. |
+
+### `sales.order.item.list`
+
+Search **order line items across many orders at once**, rather than one order at a time. This is the tool that answers *"how many units of this SKU did we sell last month?"* — questions that would otherwise take one `sales.order.get` call per order.
+
+Its `group_by` mode is the reason it exists: instead of raw item rows, it returns `SUM(qty_ordered)`, `SUM(row_total)`, an order count, and a line count **per group**. So "units sold per SKU in July" is a single call.
+
+> **`parent_items_only` defaults to `true`**, which drops bundle and configurable *child* lines. Leave it alone unless you specifically want child rows — flipping it to `false` double-counts quantities on any store selling configurable or bundle products, because both the parent line and its children carry a quantity.
+
+**Arguments**
+
+| Name | Type | Required | Notes |
+|---|---|---|---|
+| `filters` | object | no | Typed keys: `order_status`, `order_state`, `created_at_from` / `created_at_to` (bound the *order placement* window), `sku` (exact / `*glob*` / array), `product_type`, `store_id`, `website_id` (expanded to its store-view ids), `parent_items_only` (boolean, default `true`). Array values become `IN`. |
+| `group_by` | array of string | no | Aggregate mode. Any of `sku`, `product_type`, `store_id`, `order_status`. Returns totals per group instead of raw item rows. |
+| `sort_by` | string | no | Raw mode: `created_at`, `item_id`, `sku`, `qty_ordered`, `row_total` (default `created_at`). Aggregate mode: `qty_ordered`, `row_total`, `order_count`, `line_count` (default `qty_ordered` desc). |
+| `sort_dir` | string | no | `asc` or `desc`. |
+| `page` | integer | no | 1-based. Default `1`. |
+| `page_size` | integer | no | Capped at `100`. Default `25`. |
 
 ### `sales.order.cancel`
 
@@ -339,6 +360,6 @@ Issue a credit memo (refund) for an order. Wraps `RefundOrderInterface::execute(
 
 Read responses are not hard-coded — they're assembled by ordered field resolvers, and `list` filters are translated by registered `FilterTranslatorInterface`s.
 
-To add a custom field (e.g. an external warehouse-management reference) to every `sales.order.get` response, register a `Magebit\McpOrderTools\Api\OrderFieldResolverInterface` in DI under the order tool's `fieldResolvers` argument. To expose a new filter on `sales.order.list`, register a `Magebit\McpOrderTools\Api\OrderFilterTranslatorInterface` under the `OrderSearchCriteriaBuilder`'s `filterTranslators` array. The same field-resolver hooks exist for the other read tools via `Magebit\McpOrderTools\Api\InvoiceFieldResolverInterface`, `Magebit\McpOrderTools\Api\ShipmentFieldResolverInterface`, `Magebit\McpOrderTools\Api\CreditMemoFieldResolverInterface`, and `Magebit\McpOrderTools\Api\OrderCommentFieldResolverInterface`.
+To add a custom field (e.g. an external warehouse-management reference) to every `sales.order.get` response, register a `Magebit\McpOrderTools\Api\OrderFieldResolverInterface` in DI under the order tool's `fieldResolvers` argument. To expose a new filter on `sales.order.list`, register a `Magebit\McpOrderTools\Api\OrderFilterTranslatorInterface` under the `OrderSearchCriteriaBuilder`'s `filterTranslators` array; `sales.order.item.list` has its own equivalent, `Magebit\McpOrderTools\Api\OrderItemFilterTranslatorInterface`. The same field-resolver hooks exist for the other read tools via `Magebit\McpOrderTools\Api\InvoiceFieldResolverInterface`, `Magebit\McpOrderTools\Api\ShipmentFieldResolverInterface`, `Magebit\McpOrderTools\Api\CreditMemoFieldResolverInterface`, and `Magebit\McpOrderTools\Api\OrderCommentFieldResolverInterface`.
 
-See the sub-module's `docs/EXTENDING.md` for the full contract.
+See the sub-module's `docs/EXTENDING.md` for the full contract, including PII-redactor configuration for payment-provider-specific fields.

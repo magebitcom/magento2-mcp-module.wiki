@@ -16,6 +16,7 @@ All marketing tools are namespaced `marketing.*` and follow the same conventions
 - Destructive writes (`delete`, `apply_all`, `coupon.generate`) advertise `requires_confirmation: true`. The idempotent `set_active` toggles do not require confirmation — they're considered safe-to-replay.
 - Every write also enforces the **underlying** admin ACL: catalog-rule writes assert `Magento_CatalogRule::promo_catalog`; cart-rule and coupon writes assert `Magento_SalesRule::quote`.
 - Read responses are composed from field resolvers (`CatalogRuleFieldResolverInterface` / `CartRuleFieldResolverInterface` / `CouponFieldResolverInterface`). Third-party modules can register their own resolvers to add fields to any response without forking the tool.
+- **List-tool `filters` publish typed sub-schemas.** Every supported filter key advertises its own type and allowed values in the tool schema, so a connected AI sees what each filter expects rather than guessing at an untyped bag — which means fewer malformed calls and retries. Unknown keys are still accepted and handed to registered filter translators. This needs base module `Magebit_Mcp` **^1.1**, which recent versions of this pack require.
 
 ## Sample session — "what sales rules do we currently have active?"
 

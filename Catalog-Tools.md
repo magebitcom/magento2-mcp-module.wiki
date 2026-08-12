@@ -16,6 +16,26 @@ All catalog tools are namespaced `catalog.*` and follow the same conventions:
 - Every write advertises `requires_confirmation: true`, so clients that support user confirmation (Claude Desktop, Claude Web) prompt the operator before running.
 - Every write also enforces the **underlying** `Magento_Catalog::*` admin ACL — so MCP can never do what the admin UI would forbid for the same role.
 - Read responses are composed from field resolvers (`ProductFieldResolverInterface` / `CategoryFieldResolverInterface`) and `list` filters are translated by registered filter translators. Both are pluggable — third-party modules can register their own without forking the tool.
+- **List-tool `filters` publish typed sub-schemas.** Every supported filter key advertises its own type and allowed values in the tool schema, so a connected AI sees what each filter expects rather than guessing at an untyped bag — which means fewer malformed calls and retries. Unknown keys are still accepted and handed to registered filter translators. This needs base module `Magebit_Mcp` **^1.1**, which recent versions of this pack require.
+- **Writes save at global/default scope**, matching Magento's REST `/all/V1/products` behaviour. Pass `store_code` (products) or `store_id` (categories) only when you deliberately want a store-view override. See [Scope: which store view a write lands on](#scope-which-store-view-a-write-lands-on).
+
+## Scope: which store view a write lands on
+
+This is the one behaviour worth reading before you let an AI change catalog data.
+
+`catalog.product.create` / `catalog.product.update` and `catalog.category.create` / `catalog.category.update` **save attribute values at global/default scope.** That is almost always what you want: it updates the value every store view inherits.
+
+To write a deliberate store-view override instead:
+
+- `catalog.product.update` — pass `store_code` (a store view code; `"all"` or omitted means global).
+- `catalog.category.update` — pass `store_id` (an integer store-view id).
+
+Categories are always *created* at global scope; there is no store-scoped `catalog.category.create`.
+
+Two consequences to know about:
+
+- **Earlier versions of these tools could silently write store-view override rows** instead of updating the default value. Those overrides are not repaired automatically. If a value looks like it isn't taking effect, reapply it at global scope (or at the correct store view) to clean it up.
+- **A pre-existing override still masks a new global value on read.** `catalog.product.get` reads the resolved store view, so writing a global value and reading it back can still show the old override. That's Magento's scope resolution working as designed, not a failed write.
 
 ## Tool catalog
 
@@ -42,7 +62,7 @@ Paginated search across catalog products. Each row is composed from the same `Pr
 
 | Name | Type | Required | Notes |
 |---|---|---|---|
-| `filters` | object | no | Built-in keys: `sku` (scalar / `*glob*` / array → IN), `name` (substring), `status` (bool), `visibility` / `type_id` / `attribute_set_id` (scalar or array), `price_from` / `price_to`, `qty_from` / `qty_to`, `category_id` (scalar or array), `website_id` (scalar or array), `created_at_from` / `created_at_to`, `updated_at_from` / `updated_at_to`. Custom keys are delegated to registered `ProductFilterTranslatorInterface[]`. |
+| `filters` | object | no | Built-in keys: `sku` (scalar / `*glob*` / array → IN), `name` (substring), `status` (bool), `visibility` / `type_id` / `attribute_set_id` (scalar or array), `price_from` / `price_to`, `qty_from` / `qty_to`, `category_id` (scalar or array), `website_id` (scalar or array), `created_at_from` / `created_at_to`, `updated_at_from` / `updated_at_to`, `has_special_price` (bool). Custom keys are delegated to registered `ProductFilterTranslatorInterface[]`. |
 | `sort_by` | string | no | Sortable: `entity_id`, `sku`, `name`, `price`, `created_at`, `updated_at`. Default `entity_id`. |
 | `sort_dir` | string | no | `asc` or `desc`. Default `desc`. |
 | `page` | integer | no | 1-based. Default `1`. |
@@ -50,11 +70,18 @@ Paginated search across catalog products. Each row is composed from the same `Pr
 | `fields` | array of string | no | Whitelist resolver keys to include in each row. |
 | `exclude` | array of string | no | Drop resolver keys from each row. Exclude `custom_attributes` and `media` on large listings. |
 
+`has_special_price` is **presence-only** — it tells you a special price is set, not that it's currently active. It does not evaluate the `special_from_date` / `special_to_date` window, so a product whose sale ended last month still matches.
+
 ### `catalog.product.get`
 
 Single catalog product by `id` or `sku`, projected through the product field-resolver pipeline. Wraps `ProductRepositoryInterface` via `EntityFinder::productFrom()`.
 
-Supports both numeric id and SKU lookup. Product lookups are global — there is no store scope on this tool. The response includes a `type_options` slice that describes configurable variants and bundle items.
+Supports both numeric id and SKU lookup. Values are read at the resolved store view, so a store-view override row will mask the global value — see [Scope](#scope-which-store-view-a-write-lands-on).
+
+The default response covers identity, state, pricing, tier prices, stock, categories (ids + names), websites, media gallery, links, configurable / bundle option metadata, custom attributes, and timestamps. Two slices are worth knowing by name:
+
+- **`variants`** — for configurable products, the id, sku, name, price, special_price and status of each child. This is the slice that answers "which sizes of this shirt are disabled?" without a second lookup per child.
+- **`type_options`** — the configurable/bundle option *structure* (which attributes or bundle selections define the variants).
 
 **Arguments**
 
@@ -63,7 +90,7 @@ Supports both numeric id and SKU lookup. Product lookups are global — there is
 | `id` | integer | one-of | Numeric `catalog_product_entity.entity_id`. |
 | `sku` | string | one-of | Product SKU. Provide either `id` *or* `sku`. |
 | `fields` | array of string | no | Whitelist resolver keys to include. |
-| `exclude` | array of string | no | Resolver keys to drop. `type_options` describes configurable variants and bundle items. |
+| `exclude` | array of string | no | Resolver keys to drop. Drop `variants` and `media` when you only need the parent's own data. |
 
 ### `catalog.product.create`
 
@@ -102,6 +129,8 @@ PATCH a catalog product — only the fields you pass are applied. Wraps `Product
 
 Omitting `website_ids` or `category_ids` keeps existing assignments (non-destructive). `new_sku` renames the SKU, but URLs pointing to the old SKU will 404.
 
+Saves at global/default scope unless you pass `store_code` — see [Scope](#scope-which-store-view-a-write-lands-on).
+
 **Write tool.** Requires confirmation.
 
 **Arguments**
@@ -111,6 +140,7 @@ Omitting `website_ids` or `category_ids` keeps existing assignments (non-destruc
 | `id` | integer | one-of | Numeric `catalog_product_entity.entity_id`. |
 | `sku` | string | one-of | Existing SKU to locate. Use `new_sku` to rename. |
 | `new_sku` | string | no | Rename the SKU. |
+| `store_code` | string | no | Store view code for a deliberate store-view override. `"all"` or omitted saves at global scope. |
 | `name`, `price`, `attribute_set_id`, `type_id`, `status`, `visibility`, `weight`, `url_key`, `tax_class_id`, `description`, `short_description`, `meta_*` | various | no | Same shape as `catalog.product.create`. Omit any field you don't want to change. |
 | `website_ids` | array of integer | no | Existing assignments preserved if omitted. |
 | `category_ids` | array of integer | no | Existing assignments preserved if omitted. |
@@ -151,13 +181,15 @@ Paginated search across catalog categories. Each row is composed from the `Categ
 
 Single category by numeric id, projected through the category field-resolver pipeline. Wraps `CategoryRepositoryInterface` via `EntityFinder::categoryFrom()`.
 
-Categories are id-only — there is no identifier lookup like products. `store_id` controls scope for store-scoped attribute reads (e.g. `display_mode`, `page_layout`). The `products` resolver lists every assigned product entity id — exclude it for root categories.
+Categories are id-only — there is no identifier lookup like products, though `category_id` is accepted as an alias for `id`. `store_id` controls scope for store-scoped attribute reads (e.g. `display_mode`, `page_layout`).
+
+**Without a `store_id` the tool reads at true admin/default scope.** One consequence: the `products` slice lists **every** product assigned to the category, not a store-view-filtered subset. Pass `exclude: ["products"]` if you don't need it — on a root category that list is large.
 
 **Arguments**
 
 | Name | Type | Required | Notes |
 |---|---|---|---|
-| `id` | integer | yes | Numeric `catalog_category_entity.entity_id`. |
+| `id` | integer | yes | Numeric `catalog_category_entity.entity_id`. `category_id` works as an alias. |
 | `store_id` | integer | no | Store scope for store-scoped attributes (e.g. `display_mode`, `page_layout`). Defaults to admin scope. |
 | `fields` | array of string | no | Whitelist resolver keys to include. |
 | `exclude` | array of string | no | Resolver keys to drop. `products` may be sizeable for root categories. |
@@ -196,6 +228,8 @@ PATCH a category — only the fields you pass are applied. Wraps `CategoryReposi
 
 Changing `parent_id` triggers `CategoryManagementInterface::move()`, which rebuilds the tree (path, level, child counts). `after_id` controls sibling placement only when `parent_id` is also provided.
 
+Saves at global/default scope unless you pass `store_id` — see [Scope](#scope-which-store-view-a-write-lands-on).
+
 **Write tool.** Requires confirmation.
 
 **Arguments**
@@ -203,7 +237,7 @@ Changing `parent_id` triggers `CategoryManagementInterface::move()`, which rebui
 | Name | Type | Required | Notes |
 |---|---|---|---|
 | `id` | integer | yes | Numeric `catalog_category_entity.entity_id`. |
-| `store_id` | integer | no | Store scope for store-scoped attribute writes. |
+| `store_id` | integer | no | Store view id for a deliberate store-view override. Omitted saves at global scope. |
 | `name` | string | no | Display name. |
 | `parent_id` | integer | no | Move target in the tree. Triggers full tree rebuild. |
 | `after_id` | integer | no | Place the category immediately after this sibling id at the destination. Only honoured when `parent_id` is also provided. |
