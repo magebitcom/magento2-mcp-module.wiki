@@ -20,6 +20,7 @@ Then install only the tool packs you need. See [[Home]] for the full list:
 ```bash
 composer require magebitcom/magento2-mcp-order-tools
 composer require magebitcom/magento2-mcp-catalog-tools
+composer require magebitcom/magento2-mcp-inventory-tools
 composer require magebitcom/magento2-mcp-customer-tools
 composer require magebitcom/magento2-mcp-cms-tools
 composer require magebitcom/magento2-mcp-marketing-tools
@@ -30,7 +31,9 @@ composer require magebitcom/magento2-mcp-google-analytics-tools
 
 After each one, your developer runs `bin/magento setup:upgrade` again.
 
-There is a ninth pack, `magebitcom/magento2-mcp-db-tools`, which exposes read-only SQL against your database. It is deliberately left off this list: it grants bulk read access to store data and ships disabled. Read [[Database Tools|DB-Tools]] before deciding whether you want it at all.
+`magento2-mcp-inventory-tools` is only for stores using **Multi-Source Inventory** — more than one warehouse. Skip it if you don't, and skip it entirely if MSI has been removed from the store. See [[Inventory Tools|Inventory-Tools]].
+
+There is a tenth pack, `magebitcom/magento2-mcp-db-tools`, which exposes read-only SQL against your database. It is deliberately left off this list: it grants bulk read access to store data and ships disabled. Read [[Database Tools|DB-Tools]] before deciding whether you want it at all.
 
 ## 2. Configure
 
