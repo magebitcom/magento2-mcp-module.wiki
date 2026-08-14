@@ -6,6 +6,7 @@
 
 - [[System Tools|System-Tools]]
 - [[Catalog Tools|Catalog-Tools]]
+- [[Inventory Tools|Inventory-Tools]]
 - [[CMS Tools|CMS-Tools]]
 - [[Customer Tools|Customer-Tools]]
 - [[Marketing Tools|Marketing-Tools]]

@@ -12,7 +12,8 @@ For protocol-level detail and installation snippets, see the [project README](ht
 ## Tool catalogs
 
 - [[System Tools|System-Tools]] — the 19 `system.*` tools shipped by the base module (identity, stores, configuration read/write, cache, indexer, scheduled jobs, logs, notifications).
-- [[Catalog Tools|Catalog-Tools]] — the 10 `catalog.*` tools shipped by the `magento2-mcp-catalog-tools` sub-module (products and categories — read, search, create, update, delete).
+- [[Catalog Tools|Catalog-Tools]] — the 14 `catalog.*` tools shipped by the `magento2-mcp-catalog-tools` sub-module (products and categories — read, search, create, update, delete — plus legacy stock levels and product images).
+- [[Inventory Tools|Inventory-Tools]] — the 22 `inventory.*` tools shipped by the `magento2-mcp-inventory-tools` sub-module (Multi-Source Inventory: warehouses, stocks, per-source quantities, salable quantity, bulk stock moves). **Use this instead of the catalog stock tool if your store has more than one warehouse.**
 - [[CMS Tools|CMS-Tools]] — the 10 `cms.*` tools shipped by the `magento2-mcp-cms-tools` sub-module (CMS pages and blocks — read, search, create, update, delete).
 - [[Customer Tools|Customer-Tools]] — the 15 `customer.*` tools shipped by the `magento2-mcp-customer-tools` sub-module (customers, addresses, groups, and account management).
 - [[Marketing Tools|Marketing-Tools]] — the 13 `marketing.*` tools shipped by the `magento2-mcp-marketing-tools` sub-module (catalog price rules, cart price rules, coupons).

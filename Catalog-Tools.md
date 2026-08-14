@@ -1,4 +1,4 @@
-The `magebitcom/magento2-mcp-catalog-tools` sub-module ships **10 catalog tools** that let an MCP-connected AI agent read, search, create, update, and delete Magento **products** and **categories** — the same entities your team manages under **Catalog → Products** and **Catalog → Categories** in the admin.
+The `magebitcom/magento2-mcp-catalog-tools` sub-module ships **14 catalog tools** that let an MCP-connected AI agent read, search, create, update, and delete Magento **products** and **categories** — the same entities your team manages under **Catalog → Products** and **Catalog → Categories** in the admin. It also covers **stock levels** and **product images**.
 
 Install on top of the base `Magebit_Mcp` module:
 
@@ -18,6 +18,8 @@ All catalog tools are namespaced `catalog.*` and follow the same conventions:
 - Read responses are composed from field resolvers (`ProductFieldResolverInterface` / `CategoryFieldResolverInterface`) and `list` filters are translated by registered filter translators. Both are pluggable — third-party modules can register their own without forking the tool.
 - **List-tool `filters` publish typed sub-schemas.** Every supported filter key advertises its own type and allowed values in the tool schema, so a connected AI sees what each filter expects rather than guessing at an untyped bag — which means fewer malformed calls and retries. Unknown keys are still accepted and handed to registered filter translators. This needs base module `Magebit_Mcp` **^1.1**, which recent versions of this pack require.
 - **Writes save at global/default scope**, matching Magento's REST `/all/V1/products` behaviour. Pass `store_code` (products) or `store_id` (categories) only when you deliberately want a store-view override. See [Scope: which store view a write lands on](#scope-which-store-view-a-write-lands-on).
+
+> **Multi-Source Inventory stores:** `catalog.product.stock.set` writes Magento's *legacy* single-stock tables, which only makes sense when MSI is switched off. If your store has more than one warehouse, use [[Inventory Tools|Inventory-Tools]] instead. Details in [Stock](#stock).
 
 ## Scope: which store view a write lands on
 
@@ -46,6 +48,10 @@ Two consequences to know about:
 | `catalog.product.create` | **write** | `Magebit_McpCatalogTools::tool_catalog_product_create` | `Magento_Catalog::products` |
 | `catalog.product.update` | **write** | `Magebit_McpCatalogTools::tool_catalog_product_update` | `Magento_Catalog::products` |
 | `catalog.product.delete` | **write** | `Magebit_McpCatalogTools::tool_catalog_product_delete` | `Magento_Catalog::products` |
+| `catalog.product.stock.set` | **write** | `Magebit_McpCatalogTools::tool_catalog_product_stock_set` | `Magento_Catalog::products` |
+| `catalog.product.media.add` | **write** | `Magebit_McpCatalogTools::tool_catalog_product_media_add` | `Magento_Catalog::products` |
+| `catalog.product.media.update` | **write** | `Magebit_McpCatalogTools::tool_catalog_product_media_update` | `Magento_Catalog::products` |
+| `catalog.product.media.remove` | **write** | `Magebit_McpCatalogTools::tool_catalog_product_media_remove` | `Magento_Catalog::products` |
 | `catalog.category.list` | read | `Magebit_McpCatalogTools::tool_catalog_category_list` | — |
 | `catalog.category.get` | read | `Magebit_McpCatalogTools::tool_catalog_category_get` | — |
 | `catalog.category.create` | **write** | `Magebit_McpCatalogTools::tool_catalog_category_create` | `Magento_Catalog::categories` |
@@ -112,6 +118,8 @@ Scalar attributes like `description`, `url_key`, `tax_class_id`, `meta_*`, `spec
 | `status` | integer | yes | `1` enabled, `2` disabled. |
 | `visibility` | integer | yes | `1` not visible, `2` catalog only, `3` search only, `4` catalog and search. |
 | `weight` | number | no | Required for physical products. |
+| `qty` | number | no | Initial quantity on hand. Omit to leave stock untouched. Legacy single-stock write — see [Stock](#stock). |
+| `is_in_stock` | boolean | no | Initial availability. Defaults to `true` when `qty` is above zero. |
 | `url_key` | string | no | SEO slug. |
 | `tax_class_id` | integer | no | Defaults to `0`. |
 | `description` | string | no | Full description. |
@@ -158,6 +166,115 @@ Delete a catalog product. Wraps `ProductRepositoryInterface::delete()` inside `S
 |---|---|---|---|
 | `id` | integer | one-of | Numeric `catalog_product_entity.entity_id`. |
 | `sku` | string | one-of | Product SKU. |
+
+## Stock
+
+**These stock tools are for stores with Multi-Source Inventory (MSI) switched off.** They write Magento's legacy single-stock tables through `StockRegistryInterface`, which on an MSI-free store *is* the entire inventory model.
+
+If MSI is enabled, use [[Inventory Tools|Inventory-Tools]] instead. `inventory.source_item.set` writes a named warehouse; a legacy write on a multi-source store quietly resolves to the **default source only**, so every other warehouse is left out. With the inventory pack installed, every result row from `catalog.product.stock.set` on a multi-source store carries a warning saying exactly that. Without it, the check assumes single-source and stays quiet. The seam is `Magebit\McpCatalogTools\Api\SingleSourceModeCheckerInterface`.
+
+One MSI quirk worth knowing even here: while MSI is installed, Magento forces `min_qty` to `0` on read whenever backorders are enabled (`AdaptMinQtyToBackordersPlugin`), so a stored threshold reads back as zero. Without MSI the stored value comes back as written.
+
+### `catalog.product.stock.set`
+
+Set stock levels and stock settings for up to **200** SKUs per call. Only the fields you pass on each item are changed, and it reports per-item success or failure, so one bad SKU doesn't fail the batch.
+
+**Setting any of these fields also clears its `use_config_*` flag.** That's deliberate — without it Magento keeps reading the global default and the write does nothing on the storefront.
+
+**Write tool.** Requires confirmation.
+
+**Arguments**
+
+| Name | Type | Required | Notes |
+|---|---|---|---|
+| `items` | array of object | yes | 1–200 entries. Per-item fields below. |
+
+Each `items` entry:
+
+| Name | Type | Required | Notes |
+|---|---|---|---|
+| `sku` | string | yes | Product SKU. |
+| `qty` | number | no | Quantity on hand. |
+| `is_in_stock` | boolean | no | Stock availability flag. |
+| `manage_stock` | boolean | no | Whether Magento tracks quantity for this product. |
+| `backorders` | integer | no | `0` none, `1` allow, `2` allow and notify. |
+| `min_qty` | number | no | Quantity at which the product goes out of stock. |
+| `notify_stock_qty` | number | no | Low-stock notification threshold. |
+| `min_sale_qty` | number | no | Minimum quantity allowed per order. |
+| `max_sale_qty` | number | no | Maximum quantity allowed per order. |
+
+`catalog.product.create` also accepts `qty` / `is_in_stock`, so a new product can land sellable in one call.
+
+## Media
+
+Product gallery images — upload, retag, remove.
+
+### `catalog.product.media.add`
+
+Upload an image to a product's gallery. Identify the product by `id` or `sku`.
+
+`content_base64` takes the raw image bytes base64-encoded, or an RFC 2397 `data:image/jpeg;base64,...` URI. **Maximum 8 MB** decoded.
+
+The image type is detected from the **decoded bytes, never the supplied filename** — a payload that doesn't decode as a real image is rejected, and the stored extension is derived from the sniffed type. Filenames are stripped of any path components before use.
+
+Which types are accepted is decided by Magento's own `Magento\Framework\Api\ImageContentValidator` — the same service the admin gallery save uses — so a store that widens that allowlist through `di.xml` widens this tool with it. Out of the box that means **JPEG, PNG and GIF, not WebP**.
+
+**Write tool.** Requires confirmation.
+
+**Arguments**
+
+| Name | Type | Required | Notes |
+|---|---|---|---|
+| `id` | integer | one-of | Numeric product id. Provide this or `sku`. |
+| `sku` | string | one-of | Product SKU. Provide this or `id`. |
+| `content_base64` | string | yes | Base64-encoded image bytes, or a `data:` URI. 8 MB max decoded. |
+| `filename` | string | no | Suggested file name, max 255. The extension is re-derived from the detected type. |
+| `label` | string | no | Alt text shown on the storefront, max 255. |
+| `position` | integer | no | Sort position in the gallery. Defaults to `0`. |
+| `disabled` | boolean | no | Hide the image from the storefront. Defaults to `false`. |
+| `types` | array of string | no | Image roles to assign: `image`, `small_image`, `thumbnail`, `swatch_image`. |
+
+**Request size matters here.** Base64 inflates a file by roughly a third, and the MCP endpoint caps request bodies at **256 KB** by default. For real product photos you need to raise **Stores → Configuration → Magebit → MCP Server → Max Request Body (KB)** — an 8 MB image needs about `11000` — **and** the matching web-server limit (nginx `client_max_body_size`, Apache `LimitRequestBody`). Miss the web-server side and the upload is rejected before Magento ever sees it.
+
+### `catalog.product.media.update`
+
+PATCH the metadata of an existing gallery image — `label`, `position`, `disabled`, `types`. Only the fields you pass are changed.
+
+Identify the product by `id` or `sku`, and the image by `entry_id` — returned by `catalog.product.media.add` and listed in the `media_gallery` slice of `catalog.product.get`.
+
+**Replacing the image file itself is not supported.** Remove the entry and add a new one.
+
+`types` assigns image roles. Each role belongs to **one image at a time**, so assigning it here removes it from whichever image held it before. Pass an empty array to clear all roles.
+
+> **Known Magento behaviour.** This tool goes through `ProductAttributeMediaGalleryManagementInterface::update()`, which **re-copies the image file on every call** — `photo.jpg` becomes `photo_1.jpg`, then `photo_1_1.jpg`. The gallery entry keeps its id and points at the newest file; the previous file is left on disk. That's Magento's behaviour, not this module's, but budget for the disk usage if you script bulk metadata updates.
+
+**Write tool.** Requires confirmation.
+
+**Arguments**
+
+| Name | Type | Required | Notes |
+|---|---|---|---|
+| `id` | integer | one-of | Numeric product id. Provide this or `sku`. |
+| `sku` | string | one-of | Product SKU. Provide this or `id`. |
+| `entry_id` | integer | yes | Gallery entry id to update. |
+| `label` | string | no | Alt text shown on the storefront, max 255. |
+| `position` | integer | no | Sort position in the gallery. |
+| `disabled` | boolean | no | Hide the image from the storefront. |
+| `types` | array of string | no | Roles to assign: `image`, `small_image`, `thumbnail`, `swatch_image`. Empty array clears all roles. |
+
+### `catalog.product.media.remove`
+
+Permanently remove an image from a product's gallery. **The file is deleted, not just unlinked.**
+
+**Write tool.** Requires confirmation.
+
+**Arguments**
+
+| Name | Type | Required | Notes |
+|---|---|---|---|
+| `id` | integer | one-of | Numeric product id. Provide this or `sku`. |
+| `sku` | string | one-of | Product SKU. Provide this or `id`. |
+| `entry_id` | integer | yes | Gallery entry id to remove. |
 
 ## Categories
 

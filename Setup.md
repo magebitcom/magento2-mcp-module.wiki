@@ -43,6 +43,7 @@ Open **Stores → Configuration → Magebit → MCP Server**. Defaults are safe 
 - **Enable MCP Server** — leave **Yes**. Use this as a kill-switch if you ever need to pause everything.
 - **Server Name** — rename to something recognisable, e.g. *Acme Store — Production*.
 - **Allow Write Tools** — ships as **Yes**. Switch it to **No** for now and flip it back once you've tested read-only. Nothing can change store data while this is off, whatever a token or OAuth client is allowed.
+- **Max Request Body (KB)** — largest accepted request. Default `256`, clamped to `64`–`32768`. Leave it alone unless you upload product images through MCP: base64 encoding inflates a file by roughly a third, so an 8 MB photo needs about `11000`. **Your web server has its own limit too** — raise nginx `client_max_body_size` or Apache `LimitRequestBody` to match, or big uploads are rejected before Magento sees them. See [[Catalog Tools|Catalog-Tools]] for the image tools.
 
 ### Server Info *(optional)*
 
