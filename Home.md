@@ -6,7 +6,7 @@ For protocol-level detail and installation snippets, see the [project README](ht
 
 ## Getting started
 
-- [Quick Setup](https://magebitcom.github.io/magento2-mcp-module/quick-setup/) — interactive, step-by-step wizard. Pick your AI client and copy/paste your way through install + connect. The fastest path if you just want it working.
+- [Quick Setup](https://magebit.com/magento-mcp) — interactive, step-by-step wizard. Pick your AI client and copy/paste your way through install + connect. The fastest path if you just want it working.
 - [[Setup]] — the long-form setup reference. Walks through every admin setting, the OAuth and bearer-token flows, and the trade-offs between them. Read this once you've got something connected, or if you need the detail.
 
 ## Tool catalogs
