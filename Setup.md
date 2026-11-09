@@ -33,7 +33,9 @@ After each one, your developer runs `bin/magento setup:upgrade` again.
 
 `magento2-mcp-inventory-tools` is only for stores using **Multi-Source Inventory** — more than one warehouse. Skip it if you don't, and skip it entirely if MSI has been removed from the store. See [[Inventory Tools|Inventory-Tools]].
 
-There is a tenth pack, `magebitcom/magento2-mcp-db-tools`, which exposes read-only SQL against your database. It is deliberately left off this list: it grants bulk read access to store data and ships disabled. Read [[Database Tools|DB-Tools]] before deciding whether you want it at all.
+Stores on **Hyvä Commerce** can add `magebitcom/magento2-mcp-hyva-commerce-tools`. It is not in the suite. See [[Hyvä Commerce Tools|Hyva-Commerce-Tools]].
+
+There is an eleventh pack, `magebitcom/magento2-mcp-db-tools`, which exposes read-only SQL against your database. It is deliberately left off this list: it grants bulk read access to store data and ships disabled. Read [[Database Tools|DB-Tools]] before deciding whether you want it at all.
 
 ## 2. Configure
 

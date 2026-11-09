@@ -14,4 +14,5 @@
 - [[Tax Tools|Tax-Tools]]
 - [[Report Tools|Report-Tools]]
 - [[Google Analytics Tools|Google-Analytics-Tools]]
+- [[Hyvä Commerce Tools|Hyva-Commerce-Tools]]
 - [[Database Tools|DB-Tools]]
