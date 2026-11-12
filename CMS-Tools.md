@@ -67,9 +67,11 @@ Paginated search across CMS pages. Returns one row per page with the resolver-pr
 
 | Name | Type | Required | Notes |
 |---|---|---|---|
-| `filter` | object | no | Built-in keys: `identifier` (scalar / `*glob*` / array → IN), `title` (substring), `is_active` (bool), `store_id` (scalar or array), `website_id` (expanded to its store-view ids), `created_at_from`, `created_at_to`, `update_time_from`, `update_time_to`. |
-| `sort` | object | no | Sortable fields published by the search builder. Defaults to `update_time` desc. |
-| `pagination` | object | no | `page` and `page_size`. Capped by the search builder's max page size. |
+| `filters` | object | no | Built-in keys: `identifier` (scalar / `*glob*` / array → IN), `title` (substring), `is_active` (bool), `store_id` (scalar or array), `website_id` (expanded to its store-view ids), `created_at_from`, `created_at_to`, `update_time_from`, `update_time_to`. |
+| `sort_by` | string | no | Sortable fields published by the search builder. Default `update_time`. |
+| `sort_dir` | string | no | `asc` or `desc`. Default `desc`. |
+| `page` | integer | no | Page number (min 1). |
+| `page_size` | integer | no | Rows per page (min 1), capped by the search builder's max page size. |
 | `fields` | array of string | no | Whitelist resolver keys to include in each row. |
 | `exclude` | array of string | no | Drop resolver keys from each row. Exclude `content` on large listings — page bodies dominate the payload. |
 
@@ -155,9 +157,11 @@ Paginated search across CMS blocks. Same filter vocabulary as `cms.page.list`.
 
 | Name | Type | Required | Notes |
 |---|---|---|---|
-| `filter` | object | no | Built-in keys: `identifier` (scalar / `*glob*` / array → IN), `title` (substring), `is_active` (bool), `store_id`, `website_id` (expanded to its store-view ids), `created_at_from`, `created_at_to`, `update_time_from`, `update_time_to`. |
-| `sort` | object | no | Sortable fields published by the search builder. Defaults to `update_time` desc. |
-| `pagination` | object | no | `page` and `page_size`. |
+| `filters` | object | no | Built-in keys: `identifier` (scalar / `*glob*` / array → IN), `title` (substring), `is_active` (bool), `store_id`, `website_id` (expanded to its store-view ids), `created_at_from`, `created_at_to`, `update_time_from`, `update_time_to`. |
+| `sort_by` | string | no | Sortable fields published by the search builder. Default `update_time`. |
+| `sort_dir` | string | no | `asc` or `desc`. Default `desc`. |
+| `page` | integer | no | Page number (min 1). |
+| `page_size` | integer | no | Rows per page (min 1), capped by the search builder's max page size. |
 | `fields` | array of string | no | Whitelist resolver keys. |
 | `exclude` | array of string | no | Resolver keys to drop. |
 

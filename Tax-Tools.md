@@ -248,8 +248,8 @@ Create a tax rule wiring rates to customer and product tax classes.
 | `tax_rate_ids` | array of integer | yes | Ids of the tax rates this rule applies. |
 | `customer_tax_class_ids` | array of integer | yes | Customer tax class ids — see `tax.class.list`. |
 | `product_tax_class_ids` | array of integer | yes | Product tax class ids — see `tax.class.list`. |
-| `priority` | integer | no | Rules sharing a priority are **summed**; higher priorities **compound** on top of lower ones. |
-| `position` | integer | no | Sort position in the admin grid. Display only. |
+| `priority` | integer | no | Rules sharing a priority are **summed**; higher priorities **compound** on top of lower ones. Defaults to 0. |
+| `position` | integer | no | Sort position in the admin grid. Display only. Defaults to 0. |
 | `calculate_subtotal` | boolean | no | Calculate off the subtotal rather than per line. |
 
 ### `tax.rule.update`

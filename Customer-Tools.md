@@ -64,9 +64,11 @@ Paginated search across customers. Returns rows composed from the same field res
 
 | Name | Type | Required | Notes |
 |---|---|---|---|
-| `filter` | object | no | Built-in keys: `email` (scalar / `*glob*` / array → IN), `firstname` (substring), `lastname` (substring), `group_id`, `website_id`, `store_id`, `created_at_from`, `created_at_to`, `updated_at_from`, `updated_at_to`, `dob_from`, `dob_to`. |
-| `sort` | object | no | Sortable: `created_at`, `updated_at`, `id`, `email`, `firstname`, `lastname`. Default `updated_at` desc. |
-| `pagination` | object | no | `page` (min 1) and `page_size` (min 1, max 100, default 25). |
+| `filters` | object | no | Built-in keys: `email` (scalar / `*glob*` / array → IN), `firstname` (substring), `lastname` (substring), `group_id`, `website_id`, `store_id`, `created_at_from`, `created_at_to`, `updated_at_from`, `updated_at_to`, `dob_from`, `dob_to`. |
+| `sort_by` | string | no | Sortable: `created_at`, `updated_at`, `id`, `email`, `firstname`, `lastname`. Default `created_at`. |
+| `sort_dir` | string | no | `asc` or `desc`. Default `desc`. |
+| `page` | integer | no | Page number (min 1). |
+| `page_size` | integer | no | Rows per page (min 1, max 100, default 25). |
 | `fields` | array of string | no | Whitelist resolver keys. |
 | `exclude` | array of string | no | Drop resolver keys. |
 
@@ -161,9 +163,11 @@ Paginated search across customer addresses. Full field-resolver set included on 
 
 | Name | Type | Required | Notes |
 |---|---|---|---|
-| `filter` | object | no | Built-in keys: `customer_id`, `country_id`, `region_id`, `postcode` (scalar or array → IN), `city` (substring), `telephone` (substring). |
-| `sort` | object | no | Sortable: `id`, `customer_id`, `country_id`, `city`, `postcode`. Default `id` asc. |
-| `pagination` | object | no | `page` (min 1) and `page_size` (min 1, max 100, default 25). |
+| `filters` | object | no | Built-in keys: `customer_id`, `country_id`, `region_id`, `postcode` (scalar or array → IN), `city` (substring), `telephone` (substring). |
+| `sort_by` | string | no | Sortable: `id`, `customer_id`, `country_id`, `city`, `postcode`. Default `id`. |
+| `sort_dir` | string | no | `asc` or `desc`. Default `asc`. |
+| `page` | integer | no | Page number (min 1). |
+| `page_size` | integer | no | Rows per page (min 1, max 100, default 25). |
 | `fields` | array of string | no | Whitelist resolver keys. |
 | `exclude` | array of string | no | Drop resolver keys. |
 
@@ -260,9 +264,11 @@ List customer groups. Resolver set: identity, tax. Wraps `GroupRepositoryInterfa
 
 | Name | Type | Required | Notes |
 |---|---|---|---|
-| `filter` | object | no | Built-in keys: `code` (exact / `*glob*` / array → IN), `tax_class_id` (scalar or array → IN). |
-| `sort` | object | no | Sortable: `id`, `code`, `tax_class_id`. Default `id` asc. |
-| `pagination` | object | no | `page` (min 1) and `page_size` (min 1, max 100, default 25). |
+| `filters` | object | no | Built-in keys: `code` (exact / `*glob*` / array → IN), `tax_class_id` (scalar or array → IN). |
+| `sort_by` | string | no | Sortable: `id`, `code`, `tax_class_id`. Default `id`. |
+| `sort_dir` | string | no | `asc` or `desc`. Default `asc`. |
+| `page` | integer | no | Page number (min 1). |
+| `page_size` | integer | no | Rows per page (min 1, max 100, default 25). |
 | `fields` | array of string | no | Whitelist resolver keys. |
 | `exclude` | array of string | no | Drop resolver keys. |
 

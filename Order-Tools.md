@@ -61,9 +61,11 @@ Paginated search across sales orders. Each row composed from `OrderFieldResolver
 
 | Name | Type | Required | Notes |
 |---|---|---|---|
-| `filter` | object | no | Built-in keys: `status`, `state`, `created_at_from`, `created_at_to`, `grand_total_min`, `grand_total_max`, `customer_email`, `increment_id`, `store_id`, `website_id` (expanded to its store-view ids). Scalar or array (array → IN). |
-| `sort` | object | no | Sortable fields published by `OrderSearchCriteriaBuilder::SORTABLE_FIELDS`. Default `update_time` desc. |
-| `pagination` | object | no | `page` (min 1) and `page_size` (min 1, capped by builder). |
+| `filters` | object | no | Built-in keys: `status`, `state`, `created_at_from`, `created_at_to`, `grand_total_min`, `grand_total_max`, `customer_email`, `increment_id`, `store_id`, `website_id` (expanded to its store-view ids). Scalar or array (array → IN). |
+| `sort_by` | string | no | Sortable: `created_at`, `updated_at`, `entity_id`, `increment_id`, `grand_total`, `status`. Default `created_at`. |
+| `sort_dir` | string | no | `asc` or `desc`. Default `desc`. |
+| `page` | integer | no | Page number (min 1). |
+| `page_size` | integer | no | Rows per page (min 1), capped by the search builder's max page size. |
 | `fields` | array of string | no | Whitelist resolver keys. Line items are **opt-in per row** — pass `fields: ["items", ...]` to include them. |
 | `exclude` | array of string | no | Drop resolver keys. |
 
